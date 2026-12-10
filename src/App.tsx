@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { ExpertiseAndAboutSection } from './components/ExpertiseAndAboutSection';
 import { TrustAndProcessSection } from './components/TrustAndProcessSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { FinalCtaAndContactSection, LuxuryFooter } from './components/ContactAndFooterSection';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { LegalPage } from './components/LegalPage';
@@ -154,6 +155,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             <SelectedWorkSection onSelectServiceForInquiry={handleSelectServiceForInquiry} />
             <ExpertiseAndAboutSection onNavigate={handleNavigate} />
             <TrustAndProcessSection />
+            <ReviewsSection />
             <FaqSection items={GENERAL_FAQS} onNavigate={handleNavigate} showBreakdownCta />
             <FinalCtaAndContactSection
               preselectedService={preselectedService}

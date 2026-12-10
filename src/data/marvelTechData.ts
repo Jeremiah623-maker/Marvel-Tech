@@ -462,3 +462,29 @@ export const PROCESS_STEPS = [
     description: 'We launch smoothly, complete clean handover, and support your next phase.',
   },
 ];
+
+export interface ClientReview {
+  quote: string;
+  reviewerName: string;
+  businessName: string;
+  roleOrLocation?: string;
+  /** Star rating 1–5, only if the source review actually has one. */
+  rating?: number;
+  /** Where the review was originally published, e.g. "Google", "Upwork". */
+  source?: string;
+}
+
+/**
+ * Verified client reviews, published only with explicit client permission.
+ * Add real reviews here and the Reviews section renders them automatically.
+ * Example shape (comment only — never render invented reviews):
+ * {
+ *   quote: 'Exact words of the client review.',
+ *   reviewerName: 'Client Name',
+ *   businessName: 'Client Business',
+ *   roleOrLocation: 'Director, Leeds',
+ *   rating: 5,
+ *   source: 'Google',
+ * }
+ */
+export const CLIENT_REVIEWS: ClientReview[] = [];
