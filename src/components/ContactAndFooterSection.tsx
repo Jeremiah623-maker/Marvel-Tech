@@ -97,6 +97,12 @@ export function FinalCtaAndContactSection({ preselectedService, onNavigate }: Co
         referenceId: data.referenceId,
         message: data.message || 'Your inquiry has been received. Expect a personal reply within one business day.',
       });
+      if (typeof window !== 'undefined' && typeof (window as { gtag?: unknown }).gtag === 'function') {
+        (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'generate_lead', {
+          service,
+          reference_id: data.referenceId,
+        });
+      }
       setFullName('');
       setEmail('');
       setBusinessName('');

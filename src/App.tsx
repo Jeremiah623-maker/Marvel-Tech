@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServiceMarquee } from './components/ServiceMarquee';
@@ -101,6 +101,24 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     },
     [handleNavigate]
   );
+
+  const isFirstPageView = useRef(true);
+  useEffect(() => {
+    // GA4 sends the initial page_view via gtag config in index.html;
+    // report subsequent SPA route changes only.
+    if (isFirstPageView.current) {
+      isFirstPageView.current = false;
+    } else if (
+      typeof window !== 'undefined' &&
+      typeof (window as { gtag?: unknown }).gtag === 'function'
+    ) {
+      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'page_view', {
+        page_path: currentPath,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  }, [currentPath]);
 
   useEffect(() => {
     if (!notFound) {
