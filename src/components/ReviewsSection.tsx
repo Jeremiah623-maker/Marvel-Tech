@@ -57,21 +57,6 @@ function ReviewCard({ review }: { review: ClientReview }) {
   );
 }
 
-function PlaceholderCard() {
-  return (
-    <div className="flex flex-col bg-[#171717] p-8 lg:p-10" aria-label="Review placeholder">
-      <StarRow />
-      <p className="mt-6 flex-1 text-base leading-relaxed text-[#A7A198]">
-        Client review coming soon — verified reviews will be published here with client
-        permission.
-      </p>
-      <p className="mt-8 text-[11px] uppercase tracking-[0.2em] text-[#A7A198]">
-        Verified review pending
-      </p>
-    </div>
-  );
-}
-
 export function ReviewsSection() {
   const hasReviews = CLIENT_REVIEWS.length > 0;
 
@@ -99,17 +84,22 @@ export function ReviewsSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-px border border-[#F5F1E8]/10 bg-[#F5F1E8]/10 md:grid-cols-3">
-          {CLIENT_REVIEWS.map((review) => (
-            <ReviewCard
-              key={`${review.reviewerName}-${review.businessName ?? ''}-${review.source ?? ''}`}
-              review={review}
-            />
-          ))}
-          {Array.from({ length: Math.max(0, 3 - CLIENT_REVIEWS.length) }, (_, slot) => (
-            <PlaceholderCard key={`placeholder-${slot}`} />
-          ))}
-        </div>
+        {hasReviews ? (
+          <div
+            className={
+              CLIENT_REVIEWS.length === 1
+                ? 'mx-auto mt-16 max-w-3xl border border-[#F5F1E8]/10'
+                : 'mt-16 grid grid-cols-1 gap-px border border-[#F5F1E8]/10 bg-[#F5F1E8]/10 md:grid-cols-3'
+            }
+          >
+            {CLIENT_REVIEWS.map((review) => (
+              <ReviewCard
+                key={`${review.reviewerName}-${review.businessName ?? ''}-${review.source ?? ''}`}
+                review={review}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );
