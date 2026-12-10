@@ -6,6 +6,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ServiceMarquee } from './components/ServiceMarquee';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { ExpertiseAndAboutSection } from './components/ExpertiseAndAboutSection';
 import { TrustAndProcessSection } from './components/TrustAndProcessSection';
@@ -152,6 +153,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         ) : (
           <main>
             <HeroSection onNavigate={handleNavigate} />
+            <ServiceMarquee />
             <SelectedWorkSection onSelectServiceForInquiry={handleSelectServiceForInquiry} />
             <ExpertiseAndAboutSection onNavigate={handleNavigate} />
             <TrustAndProcessSection />

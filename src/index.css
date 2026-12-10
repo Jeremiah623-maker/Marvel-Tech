@@ -77,6 +77,33 @@
   animation: hero-scroll-cue 2.2s ease-in-out infinite;
 }
 
+/* Infinite services marquee (duplicated track, seamless -50% loop) */
+@keyframes service-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.service-marquee-track {
+  animation: service-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.service-marquee:hover .service-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

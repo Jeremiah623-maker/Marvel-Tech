@@ -5,14 +5,6 @@ interface HeroSectionProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
 }
 
-const HERO_SERVICES = [
-  'Web Design & Development',
-  'Shopify & Ecommerce',
-  'SEO & Digital Growth',
-  'AI Video & Creative',
-  'Speed Optimisation',
-];
-
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section
@@ -100,20 +92,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Bottom service strip */}
-        <div className="hero-rise-late mt-20 border-t border-[#F5F1E8]/15 pt-7 lg:mt-24">
-          <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            {HERO_SERVICES.map((service) => (
-              <li
-                key={service}
-                className="flex items-center gap-8 text-[11px] uppercase tracking-[0.22em] font-medium text-[#E8E2D4]/85"
-              >
-                {service}
-                <span aria-hidden="true" className="hidden h-1 w-1 rotate-45 bg-[#C6A15B] sm:block" />
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       {/* Scroll indicator */}
