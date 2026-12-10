@@ -28,19 +28,28 @@ function StarRow({ rating }: { rating?: number }) {
 function ReviewCard({ review }: { review: ClientReview }) {
   return (
     <figure className="flex flex-col bg-[#171717] p-8 lg:p-10">
-      <StarRow rating={review.rating} />
-      <blockquote className="mt-6 flex-1 text-base leading-relaxed text-[#F5F1E8]">
-        “{review.quote}”
+      {review.rating ? <StarRow rating={review.rating} /> : null}
+      <blockquote className="mt-6 flex-1">
+        <p className="text-base leading-relaxed text-[#F5F1E8]">“{review.quote}”</p>
+        {review.translatedQuote ? (
+          <p className="mt-4 text-sm leading-relaxed text-[#A7A198]">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
+              Translation —{' '}
+            </span>
+            “{review.translatedQuote}”
+          </p>
+        ) : null}
       </blockquote>
       <figcaption className="mt-8">
-        <p className="font-serif text-lg font-medium text-[#F5F1E8]">{review.reviewerName}</p>
-        <p className="mt-1 text-sm text-[#A7A198]">
-          {review.businessName}
-          {review.roleOrLocation ? ` — ${review.roleOrLocation}` : ''}
+        <p className="font-serif text-lg font-medium text-[#F5F1E8]">
+          {review.reviewerName}
+          {review.source ? ` — via ${review.source}` : ''}
         </p>
-        {review.source ? (
-          <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
-            Via {review.source}
+        {review.businessName || review.roleOrLocation ? (
+          <p className="mt-1 text-sm text-[#A7A198]">
+            {review.businessName}
+            {review.businessName && review.roleOrLocation ? ' — ' : ''}
+            {review.roleOrLocation}
           </p>
         ) : null}
       </figcaption>
@@ -91,14 +100,15 @@ export function ReviewsSection() {
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-px border border-[#F5F1E8]/10 bg-[#F5F1E8]/10 md:grid-cols-3">
-          {hasReviews
-            ? CLIENT_REVIEWS.map((review) => (
-                <ReviewCard
-                  key={`${review.reviewerName}-${review.businessName}`}
-                  review={review}
-                />
-              ))
-            : [1, 2, 3].map((slot) => <PlaceholderCard key={slot} />)}
+          {CLIENT_REVIEWS.map((review) => (
+            <ReviewCard
+              key={`${review.reviewerName}-${review.businessName ?? ''}-${review.source ?? ''}`}
+              review={review}
+            />
+          ))}
+          {Array.from({ length: Math.max(0, 3 - CLIENT_REVIEWS.length) }, (_, slot) => (
+            <PlaceholderCard key={`placeholder-${slot}`} />
+          ))}
         </div>
       </div>
     </section>

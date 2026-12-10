@@ -465,8 +465,10 @@ export const PROCESS_STEPS = [
 
 export interface ClientReview {
   quote: string;
+  /** English translation, shown secondarily when the original is not in English. */
+  translatedQuote?: string;
   reviewerName: string;
-  businessName: string;
+  businessName?: string;
   roleOrLocation?: string;
   /** Star rating 1–5, only if the source review actually has one. */
   rating?: number;
@@ -487,4 +489,13 @@ export interface ClientReview {
  *   source: 'Google',
  * }
  */
-export const CLIENT_REVIEWS: ClientReview[] = [];
+export const CLIENT_REVIEWS: ClientReview[] = [
+  {
+    quote:
+      'Hizo todos los cambios que le pedí, siempre con mucha paciencia y muy buena disposición. Se nota que le importa que el cliente quede contento con el resultado 💯 ¡Lo recomiendo 100%! 🚀',
+    translatedQuote:
+      'He made every change I asked for, always with great patience and a great attitude. You can tell he cares that the client is happy with the result. I recommend him 100%!',
+    reviewerName: 'Reram Construction',
+    source: 'Instagram',
+  },
+];
