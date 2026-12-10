@@ -513,16 +513,6 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                   LinkedIn
                 </a>
               </li>
-              <li>
-                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5F1E8] transition-colors">
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5F1E8] transition-colors">
-                  X / Twitter
-                </a>
-              </li>
             </ul>
           </div>
         </div>

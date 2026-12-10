@@ -12,14 +12,16 @@ import { TrustAndProcessSection } from './components/TrustAndProcessSection';
 import { FinalCtaAndContactSection, LuxuryFooter } from './components/ContactAndFooterSection';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { LegalPage } from './components/LegalPage';
+import { FaqSection, GENERAL_FAQS } from './components/FaqSection';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ROUTE_META, SERVICE_PAGES, type RoutePath } from './data/marvelTechData';
 
-function normalizePath(pathname: string): RoutePath {
+function normalizePath(pathname: string): RoutePath | null {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   if (cleaned in ROUTE_META) {
     return cleaned as RoutePath;
   }
-  return '/';
+  return null;
 }
 
 function updateDocumentSeo(path: RoutePath) {
@@ -39,7 +41,7 @@ function updateDocumentSeo(path: RoutePath) {
   setMetaContent('meta[name="twitter:title"]', meta.title);
   setMetaContent('meta[name="twitter:description"]', meta.description);
 
-  const canonicalUrl = `${window.location.origin}${path === '/' ? '/' : path}`;
+  const canonicalUrl = `https://marvel-tech-uk.vercel.app${path === '/' ? '/' : path}`;
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
     canonical = document.createElement('link');
@@ -49,10 +51,17 @@ function updateDocumentSeo(path: RoutePath) {
   canonical.setAttribute('href', canonicalUrl);
 }
 
-export default function App() {
-  const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
-    normalizePath(window.location.pathname)
-  );
+export default function App({ initialPath }: { initialPath?: string } = {}) {
+  const [currentPath, setCurrentPath] = useState<RoutePath>(() => {
+    const start =
+      initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+    return normalizePath(start) ?? '/';
+  });
+  const [notFound, setNotFound] = useState<boolean>(() => {
+    const start =
+      initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+    return normalizePath(start) === null;
+  });
   const [preselectedService, setPreselectedService] = useState<string>('Website Design & Development');
 
   const scrollToHashOrTop = useCallback((hash?: string) => {
@@ -76,6 +85,7 @@ export default function App() {
         window.history.pushState({}, '', fullUrl);
       }
       setCurrentPath(path);
+      setNotFound(false);
       updateDocumentSeo(path);
       scrollToHashOrTop(hash);
     },
@@ -91,7 +101,9 @@ export default function App() {
   );
 
   useEffect(() => {
-    updateDocumentSeo(currentPath);
+    if (!notFound) {
+      updateDocumentSeo(currentPath);
+    }
 
     if (currentPath === '/' && window.location.hash) {
       scrollToHashOrTop(window.location.hash);
@@ -99,8 +111,11 @@ export default function App() {
 
     const onPopState = () => {
       const next = normalizePath(window.location.pathname);
-      setCurrentPath(next);
-      updateDocumentSeo(next);
+      setCurrentPath(next ?? '/');
+      setNotFound(next === null);
+      if (next) {
+        updateDocumentSeo(next);
+      }
       if (next === '/' && window.location.hash) {
         scrollToHashOrTop(window.location.hash);
       } else {
@@ -110,7 +125,7 @@ export default function App() {
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [currentPath, scrollToHashOrTop]);
+  }, [currentPath, notFound, scrollToHashOrTop]);
 
   const isServicePage = currentPath in SERVICE_PAGES;
   const isPrivacyPage = currentPath === '/privacy-policy';
@@ -121,7 +136,9 @@ export default function App() {
       <Navbar currentPath={currentPath} onNavigate={handleNavigate} />
 
       <div className="flex-1">
-        {isServicePage ? (
+        {notFound ? (
+          <NotFoundPage onNavigate={handleNavigate} />
+        ) : isServicePage ? (
           <ServiceDetailPage
             path={currentPath}
             onNavigate={handleNavigate}
@@ -137,6 +154,7 @@ export default function App() {
             <SelectedWorkSection onSelectServiceForInquiry={handleSelectServiceForInquiry} />
             <ExpertiseAndAboutSection onNavigate={handleNavigate} />
             <TrustAndProcessSection />
+            <FaqSection items={GENERAL_FAQS} onNavigate={handleNavigate} showBreakdownCta />
             <FinalCtaAndContactSection
               preselectedService={preselectedService}
               onNavigate={handleNavigate}

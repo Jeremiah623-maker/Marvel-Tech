@@ -1,6 +1,7 @@
 import { ArrowLeft, Info } from 'lucide-react';
 import { ResilientImage } from './ResilientImage';
 import { SERVICE_PAGES, type RoutePath } from '../data/marvelTechData';
+import { FaqSection, SEO_FAQS } from './FaqSection';
 
 interface ServiceDetailPageProps {
   path: RoutePath;
@@ -52,14 +53,17 @@ export function ServiceDetailPage({
   return (
     <main className="bg-[#0B0B0B] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <button
-          type="button"
-          onClick={() => onNavigate('/', '#services')}
+        <a
+          href="/#services"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/', '#services');
+          }}
           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#A7A198] hover:text-[#F5F1E8] transition-colors min-h-[40px]"
         >
           <ArrowLeft className="h-3.5 w-3.5 text-[#C6A15B]" aria-hidden="true" />
           <span>Back to Services</span>
-        </button>
+        </a>
 
         {/* Hero Split */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
@@ -81,13 +85,16 @@ export function ServiceDetailPage({
               >
                 Start a Project
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/', '#work')}
-                className="text-xs uppercase tracking-[0.16em] text-[#F5F1E8] hover:text-[#C6A15B] transition-colors min-h-[44px]"
+              <a
+                href="/#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/', '#work');
+                }}
+                className="text-xs uppercase tracking-[0.16em] text-[#F5F1E8] hover:text-[#C6A15B] transition-colors min-h-[44px] inline-flex items-center"
               >
                 View Selected Work
-              </button>
+              </a>
             </div>
           </div>
 
@@ -161,18 +168,24 @@ export function ServiceDetailPage({
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">Explore Other Disciplines</p>
           <div className="mt-5 flex flex-wrap gap-3">
             {SERVICE_SWITCHER.filter((item) => item.slug !== path).map((item) => (
-              <button
+              <a
                 key={item.slug}
-                type="button"
-                onClick={() => onNavigate(item.slug)}
+                href={item.slug}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.slug);
+                }}
                 className="border border-[#F5F1E8]/15 bg-[#171717] px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#A7A198] hover:border-[#C6A15B] hover:text-[#F5F1E8] transition-colors"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>
       </div>
+      {path === '/services/seo-organic-growth' && (
+        <FaqSection items={SEO_FAQS} heading="SEO Questions, Answered Honestly." onNavigate={onNavigate} showBreakdownCta />
+      )}
     </main>
   );
 }

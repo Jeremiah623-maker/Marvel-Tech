@@ -9,7 +9,18 @@
       content="Marvel Tech is a digital experience studio crafting high-end websites, Shopify storefronts, strategic SEO, and creative technology for ambitious brands."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0B0B0B" />
+    <link rel="canonical" href="https://marvel-tech-uk.vercel.app/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230B0B0B'/%3E%3Crect x='2' y='2' width='24' height='24' fill='none' stroke='%23C6A15B' stroke-width='1.25'/%3E%3Cpath d='M8 19V9L14 15L20 9V19' fill='none' stroke='%23F5F1E8' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://marvel-tech-uk.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://marvel-tech-uk.vercel.app/src/assets/images/luxury_hero_studio_1796863761834.jpg"
+    />
     <meta property="og:site_name" content="MARVEL TECH" />
     <meta property="og:title" content="MARVEL TECH — Digital Experience Studio" />
     <meta
@@ -17,6 +28,10 @@
       content="We create exceptional digital experiences through intelligent web development, ecommerce solutions, strategic SEO, and creative technology."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://marvel-tech-uk.vercel.app/src/assets/images/luxury_hero_studio_1796863761834.jpg"
+    />
     <meta name="twitter:title" content="MARVEL TECH — Digital Experience Studio" />
     <meta
       name="twitter:description"
@@ -34,17 +49,30 @@
         "@graph": [
           {
             "@type": "ProfessionalService",
+            "@id": "https://marvel-tech-uk.vercel.app/#studio",
             "name": "MARVEL TECH",
+            "url": "https://marvel-tech-uk.vercel.app/",
+            "email": "josephmarvel73@gmail.com",
+            "telephone": "+44 7853 788307",
             "description": "Digital experience studio specializing in web design and development, Shopify ecommerce, strategic SEO, website speed optimization, and AI video creative.",
             "slogan": "Digital Excellence, Crafted for Growth.",
-            "serviceType": [
-              "Web Design & Development",
-              "Shopify & Ecommerce",
-              "SEO & Digital Growth",
-              "AI Video & Creative Content",
-              "Website Speed Optimization"
+            "address": { "@type": "PostalAddress", "addressCountry": "GB" },
+            "areaServed": [
+              { "@type": "Country", "name": "United Kingdom" },
+              { "@type": "Country", "name": "United States" }
             ],
-            "areaServed": "Worldwide"
+            "sameAs": ["https://www.linkedin.com/in/jeremiah-akindokun-642169389/"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Marvel Tech Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design & Development", "url": "https://marvel-tech-uk.vercel.app/services/website-design-development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Shopify Store Design & Development", "url": "https://marvel-tech-uk.vercel.app/services/shopify-store-development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Organic Growth", "url": "https://marvel-tech-uk.vercel.app/services/seo-organic-growth" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Video Ads & Social Media Reels", "url": "https://marvel-tech-uk.vercel.app/services/ai-video-ads-reels" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Speed Optimization", "url": "https://marvel-tech-uk.vercel.app/services/website-speed-optimization" } }
+              ]
+            }
           }
         ]
       }

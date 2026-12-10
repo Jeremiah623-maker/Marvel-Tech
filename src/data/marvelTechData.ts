@@ -440,25 +440,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export interface EditorialTestimonial {
-  id: string;
-  quote: string;
-  attribution: string;
-  context: string;
-  isPlaceholder: boolean;
-}
-
-export const EDITORIAL_TESTIMONIALS: EditorialTestimonial[] = [
-  {
-    id: 'editorial-quote-1',
-    quote:
-      'Reserved for verified client commentary. Marvel Tech displays only authentic feedback submitted with explicit client permission—covering web design, Shopify builds, SEO clarity, and communication quality.',
-    attribution: 'Client Testimonial Slot',
-    context: 'Direct Partnership & Verified Platform Reviews (Upwork / Fiverr / Google)',
-    isPlaceholder: true,
-  },
-];
-
 export const PROCESS_STEPS = [
   {
     step: '01',

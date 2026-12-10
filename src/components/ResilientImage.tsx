@@ -27,7 +27,10 @@ export function ResilientImage({ src, alt, className = '', priority = false }: R
     <img
       src={src}
       alt={alt}
+      width={1376}
+      height={768}
       referrerPolicy="no-referrer"
+      fetchPriority={priority ? 'high' : 'auto'}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       onError={() => setFailed(true)}

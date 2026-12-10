@@ -43,9 +43,13 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
                     {service.summary}
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(service.slug)}
+                  <a
+                    href={service.slug}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(service.slug);
+                    }}
+                    aria-label={`Explore ${service.title}`}
                     className="mt-7 inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#C6A15B] hover:text-[#D8BC83] transition-colors min-h-[40px]"
                   >
                     <span>Explore Service</span>
@@ -53,13 +57,16 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
-                  </button>
+                  </a>
                 </div>
 
                 <div className="lg:col-span-6">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(service.slug)}
+                  <a
+                    href={service.slug}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(service.slug);
+                    }}
                     aria-label={`Explore ${service.title}`}
                     className="block aspect-[16/9] w-full overflow-hidden border border-[#F5F1E8]/10 bg-[#0B0B0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
                   >
@@ -68,7 +75,7 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
                       alt={service.imageAlt}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                  </button>
+                  </a>
                 </div>
               </article>
             ))}
