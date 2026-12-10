@@ -1,0 +1,483 @@
+export type RoutePath =
+  | '/'
+  | '/services/website-design-development'
+  | '/services/shopify-store-development'
+  | '/services/seo-organic-growth'
+  | '/services/ai-video-ads-reels'
+  | '/services/website-speed-optimization'
+  | '/privacy-policy'
+  | '/terms-of-service';
+
+export interface RouteMeta {
+  title: string;
+  description: string;
+}
+
+export const ROUTE_META: Record<RoutePath, RouteMeta> = {
+  '/': {
+    title: 'MARVEL TECH — Digital Experience Studio',
+    description:
+      'We create exceptional digital experiences through intelligent web development, Shopify ecommerce solutions, strategic SEO, and creative technology.',
+  },
+  '/services/website-design-development': {
+    title: 'Web Design & Development | MARVEL TECH',
+    description:
+      'Bespoke business websites, WordPress and Elementor architecture, landing pages, UI/UX design, and speed engineering crafted for clarity and growth.',
+  },
+  '/services/shopify-store-development': {
+    title: 'Shopify & Ecommerce | MARVEL TECH',
+    description:
+      'Elevated Shopify storefront design, custom theme development, collection curation, payment and shipping setup, and conversion-focused optimization.',
+  },
+  '/services/seo-organic-growth': {
+    title: 'SEO & Digital Growth | MARVEL TECH',
+    description:
+      'Technical SEO audits, on-page structure, keyword strategy, local search visibility, and honest search reporting for sustainable organic growth.',
+  },
+  '/services/ai-video-ads-reels': {
+    title: 'AI Video & Creative Content | MARVEL TECH',
+    description:
+      'AI-assisted product video advertisements and editorial short-form reels tailored for Instagram, Facebook, and TikTok brand campaigns.',
+  },
+  '/services/website-speed-optimization': {
+    title: 'Website Speed Optimization | MARVEL TECH',
+    description:
+      'Core Web Vitals performance tuning, asset optimization, and layout stabilization for fast, responsive WordPress and Shopify experiences.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | MARVEL TECH',
+    description:
+      'How Marvel Tech collects, uses, and protects inquiry details submitted through our studio website.',
+  },
+  '/terms-of-service': {
+    title: 'Terms of Service | MARVEL TECH',
+    description:
+      'Engagement principles, scope clarity, and collaboration terms at Marvel Tech.',
+  },
+};
+
+export interface ServicePillar {
+  number: string;
+  slug: RoutePath;
+  title: string;
+  inquiryValue: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const SERVICE_PILLARS: ServicePillar[] = [
+  {
+    number: '01',
+    slug: '/services/website-design-development',
+    title: 'Web Design & Development',
+    inquiryValue: 'Website Design & Development',
+    summary:
+      'Bespoke business websites, WordPress platforms, and responsive digital flagships engineered for clarity, speed, and lasting authority.',
+    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
+    imageAlt: 'Luxury editorial website presented on a frameless matte-black monitor over honed dark stone',
+  },
+  {
+    number: '02',
+    slug: '/services/shopify-store-development',
+    title: 'Shopify & Ecommerce',
+    inquiryValue: 'Shopify Store Design & Development',
+    summary:
+      'Tailored Shopify storefronts, custom theme architecture, and seamless commerce setup designed to elevate online retail experiences.',
+    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
+    imageAlt: 'Luxury botanical skincare Shopify storefront across desktop and mobile displays',
+  },
+  {
+    number: '03',
+    slug: '/services/seo-organic-growth',
+    title: 'SEO & Digital Growth',
+    inquiryValue: 'SEO & Organic Growth',
+    summary:
+      'Technical precision, structured site architecture, and intentional search strategy built for steady, sustainable organic visibility.',
+    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
+    imageAlt: 'Dark charcoal organic search analytics workspace with subtle champagne-gold trend curves',
+  },
+  {
+    number: '04',
+    slug: '/services/ai-video-ads-reels',
+    title: 'AI Video & Creative Content',
+    inquiryValue: 'AI Video Ads & Social Media Reels',
+    summary:
+      'Refined AI-assisted product films and short-form social reels crafted to capture attention and elevate brand storytelling.',
+    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
+    imageAlt: 'Vertical luxury product video advertisement screens in dark anodized studio frames',
+  },
+];
+
+export interface ServiceDetailPageData {
+  slug: RoutePath;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  overview: string;
+  idealFor: string[];
+  included: string[];
+  workflowSteps: { title: string; detail: string }[];
+  image: string;
+  imageAlt: string;
+  note?: string;
+}
+
+export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
+  '/services/website-design-development': {
+    slug: '/services/website-design-development',
+    kicker: '01 — WEB DESIGN & DEVELOPMENT',
+    title: 'Web Design & Development',
+    subtitle: 'Digital Flagships Crafted With Restraint, Speed, and Precision.',
+    overview:
+      'Your website defines how discerning international clients perceive your brand within seconds. Marvel Tech designs and engineers responsive business websites, WordPress and Elementor builds, editorial landing pages, and full redesigns structured around timeless visual poise and technical performance.',
+    idealFor: [
+      'Brands seeking an elevated, bespoke web presence that stands apart from generic templates',
+      'Service firms and studios establishing authority with international clientele',
+      'Businesses refreshing outdated, cluttered, or slow-loading websites',
+      'Teams requiring reliable WordPress maintenance, troubleshooting, and speed refinement',
+    ],
+    included: [
+      'Business Website Design',
+      'WordPress Website Development',
+      'Elementor Website Design',
+      'Landing Page Design',
+      'Website Redesign',
+      'Responsive Website Development',
+      'Website Speed Optimization',
+      'Website Maintenance',
+      'Website Troubleshooting',
+      'UI/UX Design',
+      'Website Performance Improvements',
+    ],
+    workflowSteps: [
+      { title: 'Architecture', detail: 'Establish clean information hierarchy and effortless navigation before visual craft begins.' },
+      { title: 'Editorial Design', detail: 'Compose disciplined typography, spacing, and mobile-first layouts bespoke to your identity.' },
+      { title: 'Engineering', detail: 'Build in WordPress, Elementor, or modern web stacks with clean, semantic markup.' },
+      { title: 'Verification', detail: 'Validate responsiveness, accessibility contrast, form delivery, and Core Web Vitals.' },
+    ],
+    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
+    imageAlt: 'Luxury architectural web design showcase on matte-black display',
+  },
+  '/services/shopify-store-development': {
+    slug: '/services/shopify-store-development',
+    kicker: '02 — SHOPIFY & ECOMMERCE',
+    title: 'Shopify & Ecommerce',
+    subtitle: 'Tailored Storefronts Built for Effortless Commerce.',
+    overview:
+      'From curated new launches to full storefront redesigns and technical troubleshooting, Marvel Tech engineers Shopify stores that balance editorial elegance with dependable, intuitive shopping journeys across desktop and mobile.',
+    idealFor: [
+      'Luxury, lifestyle, and product brands launching a polished Shopify store from scratch',
+      'Existing merchants upgrading theme aesthetics, product pages, and collection discovery',
+      'Store owners resolving theme bugs, app conflicts, or sluggish mobile browsing',
+      'Teams configuring payment gateways, shipping rules, and streamlined integrations',
+    ],
+    included: [
+      'Shopify Store Setup From Scratch',
+      'Shopify Store Design',
+      'Shopify Theme Customization',
+      'Premium Shopify Store Development',
+      'Product and Collection Setup',
+      'Shopify Dropshipping Stores',
+      'Shopify Store Redesign',
+      'Payment Gateway Configuration',
+      'Shipping Configuration',
+      'Shopify App Integration',
+      'Shopify Bug Fixes',
+      'Shopify Troubleshooting',
+      'Store Speed Optimization',
+      'Conversion-Focused Store Improvements',
+    ],
+    workflowSteps: [
+      { title: 'Catalog Curation', detail: 'Organize collections, product attributes, and clean filtering for calm browsing.' },
+      { title: 'Theme Tailoring', detail: 'Customize sections, typography, and product templates around your brand sensibility.' },
+      { title: 'Commerce Setup', detail: 'Configure payment gateways, shipping logic, and vetted app integrations cleanly.' },
+      { title: 'Launch Readiness', detail: 'Audit cart interactions, mobile ergonomics, and page load responsiveness.' },
+    ],
+    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
+    imageAlt: 'Curated Shopify luxury fragrance storefront on desktop and smartphone',
+  },
+  '/services/seo-organic-growth': {
+    slug: '/services/seo-organic-growth',
+    kicker: '03 — SEO & DIGITAL GROWTH',
+    title: 'SEO & Digital Growth',
+    subtitle: 'Structured Foundations for Sustainable Search Visibility.',
+    overview:
+      'Enduring search performance comes from technical clarity, well-structured content, and genuine relevance. We audit crawl health, align keyword intent, refine on-page signals, and deliver transparent reporting so every optimization step is clear.',
+    idealFor: [
+      'Businesses establishing clean technical SEO architecture from launch day',
+      'Websites seeking sharper keyword alignment, metadata hygiene, and internal linking',
+      'Regional and service brands strengthening local search and Google Business Profile visibility',
+      'Founders who value honest, evidence-based SEO over unrealistic ranking promises',
+    ],
+    included: [
+      'Technical SEO',
+      'On-Page SEO',
+      'Off-Page SEO',
+      'Keyword Research',
+      'Competitor Analysis',
+      'Comprehensive SEO Audits',
+      'Website SEO Optimization',
+      'Meta Title and Description Optimization',
+      'Content Optimization',
+      'Internal Linking',
+      'Image SEO',
+      'Local SEO',
+      'Google Business Profile Optimization',
+      'SEO-Friendly Website Structure',
+      'SEO Reporting and Recommendations',
+    ],
+    workflowSteps: [
+      { title: 'Technical Audit', detail: 'Evaluate indexing, sitemaps, canonicals, heading hierarchy, and speed signals.' },
+      { title: 'Intent Mapping', detail: 'Align clear search topics to dedicated pages without keyword stuffing.' },
+      { title: 'On-Page Refinement', detail: 'Polish titles, descriptions, internal links, image alt text, and structured schema.' },
+      { title: 'Clear Reporting', detail: 'Deliver actionable insights and transparent progress—never fabricated guarantees.' },
+    ],
+    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
+    imageAlt: 'Calm dark-mode search analytics and SEO audit display',
+    note: 'Ethical SEO Commitment: Search engine rankings depend on algorithms, competition, and long-term content value. Marvel Tech implements disciplined technical and on-page best practices without promising guaranteed rankings.',
+  },
+  '/services/ai-video-ads-reels': {
+    slug: '/services/ai-video-ads-reels',
+    kicker: '04 — AI VIDEO & CREATIVE CONTENT',
+    title: 'AI Video & Creative Content',
+    subtitle: 'Editorial Product Films & Social Reels That Command Attention.',
+    overview:
+      'We pair AI-assisted visual generation with refined editorial pacing, art direction, and typography to craft short-form advertisements and product showcases that elevate your brand across Instagram, Facebook, and TikTok.',
+    idealFor: [
+      'Ecommerce and consumer brands seeking studio-grade product video ads efficiently',
+      'Founders launching new collections who need vertical 9:16 social reels',
+      'Marketing teams testing creative concepts without multi-week studio overhead',
+    ],
+    included: [
+      'AI-Generated Video Advertisements',
+      'Ecommerce Product Video Ads',
+      'Social Media Reels',
+      'Instagram Video Ads',
+      'Facebook Video Ads',
+      'TikTok Promotional Videos',
+      'Product Showcases',
+      'Promotional Video Editing',
+      'Short-Form Branded Content',
+      'AI-Assisted Creative Storytelling',
+    ],
+    workflowSteps: [
+      { title: 'Creative Direction', detail: 'Define visual mood, opening two-second hook, and clear product story.' },
+      { title: 'AI Visual Craft', detail: 'Generate cohesive product environments and refined motion sequences.' },
+      { title: 'Editorial Pacing', detail: 'Cut rhythm, sound cues, and clean captions for effortless mobile viewing.' },
+      { title: 'Campaign Delivery', detail: 'Deliver platform-calibrated vertical and square exports ready to deploy.' },
+    ],
+    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
+    imageAlt: 'Vertical luxury product video reels displayed in dark aluminum studio frames',
+  },
+  '/services/website-speed-optimization': {
+    slug: '/services/website-speed-optimization',
+    kicker: 'SPECIALIZED ENGINEERING · PERFORMANCE',
+    title: 'Website Speed Optimization',
+    subtitle: 'Uncompromised Speed Across Every Viewport.',
+    overview:
+      'True luxury feels effortless. Slow loading times break the spell before your message is read. Our speed optimization service eliminates render-blocking bottlenecks, heavy scripts, and visual layout shifts across WordPress, Elementor, and Shopify.',
+    idealFor: [
+      'WordPress and Elementor sites slowed down by heavy themes and plugin bloat',
+      'Shopify stores losing mobile fluidity due to stacked third-party scripts',
+      'Brands targeting cleaner Core Web Vitals (LCP, INP, and CLS)',
+    ],
+    included: [
+      'Core Web Vitals Diagnostic Baseline',
+      'Modern WebP / AVIF Image Optimization & Lazy Loading',
+      'Render-Blocking CSS & JavaScript Cleanup',
+      'Font Loading & Preconnect Tuning',
+      'Layout Shift (CLS) Stabilization',
+      'Plugin & Third-Party Script Audit',
+      'Before-and-After Lab Measurement Summary',
+    ],
+    workflowSteps: [
+      { title: 'Baseline Audit', detail: 'Measure live desktop and mobile bottlenecks across key pages.' },
+      { title: 'Asset Refinement', detail: 'Compress media, defer secondary scripts, and remove redundant overhead.' },
+      { title: 'Visual Stability', detail: 'Lock image dimensions and font swaps so layouts never jump during load.' },
+      { title: 'Handover Summary', detail: 'Re-test key metrics and document every improvement delivered.' },
+    ],
+    image: '/src/assets/images/luxury_hero_studio_1796863761834.jpg',
+    imageAlt: 'Luxury creative technology studio display showcasing refined web architecture',
+  },
+};
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: 'Web Design' | 'Shopify' | 'SEO' | 'AI Video';
+  classification: 'Concept Showcase' | 'Demonstration Project';
+  tools: string[];
+  image: string;
+  imageAlt: string;
+  caseStudy: {
+    overview: string;
+    challenge: string;
+    approach: string;
+    solution: string;
+    outcome: string;
+  };
+  beforeAfter?: {
+    beforeTitle: string;
+    beforePoints: string[];
+    afterTitle: string;
+    afterPoints: string[];
+  };
+}
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'valerian-architecture',
+    title: 'Valerian & Co. — Architectural Flagship',
+    category: 'Web Design',
+    classification: 'Concept Showcase',
+    tools: ['WordPress', 'Custom CSS', 'Responsive UI/UX', 'Technical SEO'],
+    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
+    imageAlt: 'Valerian & Co. architectural website displayed on a frameless studio monitor',
+    beforeAfter: {
+      beforeTitle: 'Legacy Site (Before)',
+      beforePoints: [
+        'Crowded homepage grid with competing typography and small thumbnails',
+        'Inconsistent mobile spacing and unoptimized imagery',
+        'Fragmented inquiry flow buried inside secondary menus',
+      ],
+      afterTitle: 'Editorial Flagship (Concept Outcome)',
+      afterPoints: [
+        'Calm full-bleed architectural framing paired with editorial serif poise',
+        'Fluid mobile typography with zero layout shift',
+        'Direct, uncluttered path to private consultation inquiries',
+      ],
+    },
+    caseStudy: {
+      overview:
+        'A concept showcase illustrating how Marvel Tech transforms service-led brands into calm, high-trust digital flagships with editorial discipline.',
+      challenge:
+        'Design-led studios frequently suffer from websites that feel visually busy or template-bound, diluting the perception of craft.',
+      approach:
+        'We stripped away decorative noise, paired generous negative space with high-contrast ivory serif headlines, and structured a focused journey toward consultation.',
+      solution:
+        'A responsive desktop-and-mobile architecture with semantic markup, deliberate typography, and lightweight page transitions.',
+      outcome:
+        'Demonstrates Marvel Tech’s standards for luxury web direction and technical execution. (Concept Showcase — ready to be replaced with verified client work.)',
+    },
+  },
+  {
+    id: 'aura-botanica-shopify',
+    title: 'Aura Botanica — Fine Fragrance & Skincare',
+    category: 'Shopify',
+    classification: 'Concept Showcase',
+    tools: ['Shopify', 'Theme Customization', 'Collection Architecture', 'Speed Tuning'],
+    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
+    imageAlt: 'Aura Botanica luxury fragrance Shopify storefront on desktop and smartphone',
+    beforeAfter: {
+      beforeTitle: 'Unmodified Theme (Before)',
+      beforePoints: [
+        'Generic product cards with uneven aspect ratios and clutter',
+        'Intrusive arrival popups interrupting mobile shoppers',
+        'Heavy unvetted app scripts slowing collection browsing',
+      ],
+      afterTitle: 'Bespoke Storefront (Concept Outcome)',
+      afterPoints: [
+        'Cohesive editorial product framing across desktop and mobile',
+        'Streamlined collection discovery and unobtrusive cart drawer',
+        'Lean script footprint preserving crisp storefront speed',
+      ],
+    },
+    caseStudy: {
+      overview:
+        'A demonstration Shopify build tailored for luxury botanical fragrance and skincare brands seeking understated elegance alongside intuitive purchasing.',
+      challenge:
+        'Default ecommerce templates often feel transactional and noisy, undermining the tactile value of luxury goods.',
+      approach:
+        'We curated clean collection navigation, standardized photography proportions, and simplified variant selection and checkout cues.',
+      solution:
+        'Custom-styled Shopify storefront sections, configured payment and shipping setups, and disciplined asset loading.',
+      outcome:
+        'Illustrates Marvel Tech’s end-to-end Shopify craft from visual direction to commerce readiness. (Concept Showcase.)',
+    },
+  },
+  {
+    id: 'atelier-seo-framework',
+    title: 'Organic Search & Technical Architecture Blueprint',
+    category: 'SEO',
+    classification: 'Demonstration Project',
+    tools: ['Google Search Console', 'Schema.org JSON-LD', 'Technical Audit', 'Keyword Mapping'],
+    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
+    imageAlt: 'Dark editorial search visibility dashboard on studio display',
+    caseStudy: {
+      overview:
+        'A reference demonstration showing how Marvel Tech structures technical SEO audits, clean URL hierarchies, and organic visibility reporting.',
+      challenge:
+        'Growing brand sites often suffer from duplicate metadata, weak internal linking, and unindexed service pages.',
+      approach:
+        'We align one clear search intent per page, refine H1–H3 semantic structures, and eliminate crawl bottlenecks with complete transparency.',
+      solution:
+        'XML sitemap precision, canonical URL enforcement, structured JSON-LD data, and human-readable audit documentation.',
+      outcome:
+        'Establishes a durable foundation for organic discovery without speculative ranking promises. (Demonstration Project.)',
+    },
+  },
+  {
+    id: 'horology-ai-video',
+    title: 'Tempore & Elixir Noir — Luxury Film Reels',
+    category: 'AI Video',
+    classification: 'Concept Showcase',
+    tools: ['AI Video Generation', 'Editorial Cutting', 'Color Grading', 'Social Ad Specs'],
+    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
+    imageAlt: 'Vertical luxury watch and fragrance video ad reels displayed in studio frames',
+    caseStudy: {
+      overview:
+        'A creative showcase demonstrating how luxury product brands can produce atmospheric short-form video advertisements tailored for modern vertical feeds.',
+      challenge:
+        'Traditional campaign shoots demand significant production budgets and weeks of scheduling before testing new creative hooks.',
+      approach:
+        'We blend AI-assisted visual synthesis with disciplined luxury pacing, warm studio lighting aesthetics, and clean minimal typography.',
+      solution:
+        '9:16 vertical promotional reels calibrated for Instagram Reels, TikTok, and Meta campaigns.',
+      outcome:
+        'Showcases our ability to craft high-taste creative video assets that match elevated brand positioning. (Concept Showcase.)',
+    },
+  },
+];
+
+export interface EditorialTestimonial {
+  id: string;
+  quote: string;
+  attribution: string;
+  context: string;
+  isPlaceholder: boolean;
+}
+
+export const EDITORIAL_TESTIMONIALS: EditorialTestimonial[] = [
+  {
+    id: 'editorial-quote-1',
+    quote:
+      'Reserved for verified client commentary. Marvel Tech displays only authentic feedback submitted with explicit client permission—covering web design, Shopify builds, SEO clarity, and communication quality.',
+    attribution: 'Client Testimonial Slot',
+    context: 'Direct Partnership & Verified Platform Reviews (Upwork / Fiverr / Google)',
+    isPlaceholder: true,
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: '01',
+    title: 'Discover',
+    description: 'We align on your brand ambitions, audience, and project requirements.',
+  },
+  {
+    step: '02',
+    title: 'Strategize',
+    description: 'We define clear scope, architecture, milestones, and creative direction.',
+  },
+  {
+    step: '03',
+    title: 'Create',
+    description: 'We design, engineer, and refine your digital experience with care.',
+  },
+  {
+    step: '04',
+    title: 'Deliver',
+    description: 'We launch smoothly, complete clean handover, and support your next phase.',
+  },
+];
