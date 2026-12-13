@@ -407,6 +407,327 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       }
     ],
     "datePublished": "2026-12-13"
+  },
+  {
+    "slug": "why-authors-books-dont-show-up-on-google",
+    "path": "/insights/why-authors-books-dont-show-up-on-google",
+    "title": "Why Your Books Don't Show Up on Google — and How Dedicated Pages Fix It",
+    "titleTag": "Why Authors' Books Don't Show Up on Google | Marvel Tech",
+    "description": "Readers search their problem, not your name. Why authors stay invisible on Google, and how dedicated book and topic pages turn searches into readers and buyers.",
+    "kicker": "SEO for Authors",
+    "excerpt": "Your books share one homepage and Google can't rank what it can't see. Dedicated book and topic pages change that.",
+    "readMins": 4,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "You wrote the book. You built the website. Yet when a reader searches for help with the exact problem your book solves, Google shows other authors, other books, and big retailer listings — and your work is nowhere to be seen."
+      },
+      {
+        "type": "p",
+        "text": "This is one of the most common patterns we find when reviewing author websites, and it is rarely a talent problem. It is a structure problem. Google ranks pages, not people, and most author sites give Google almost nothing to rank."
+      },
+      {
+        "type": "h2",
+        "text": "The real problem: readers search problems, not names"
+      },
+      {
+        "type": "p",
+        "text": "Unless a reader already knows you, they do not search your name. They search the problem they are living with: grief after losing a parent, anxiety at work, leadership under pressure, how to write a memoir. If your website has no page that clearly answers that search, Google cannot match you to it — however good the book is."
+      },
+      {
+        "type": "p",
+        "text": "The typical author homepage lists every book in a row, a short biography, and a contact form. That page is trying to rank for everything, which in practice means it ranks for almost nothing. Ten books sharing one homepage compete with each other instead of each winning its own search."
+      },
+      {
+        "type": "h2",
+        "text": "Fix 1: One dedicated page per book"
+      },
+      {
+        "type": "p",
+        "text": "Each book deserves its own page, written around the reader rather than around the publication announcement."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Name the problem the book solves** in the heading, in the words readers actually use when they search.",
+          "**Show who it is for and what changes** after reading it — specific outcomes beat generic praise.",
+          "**Include chapter themes, endorsements, and formats** so the page is genuinely useful, not a thin sales stub.",
+          "**Make buying effortless** with clear retailer links or a direct order path. \"Email to order\" loses readers who were ready to buy.",
+          "**Give the page its own title** that pairs the book with its topic, so Google understands exactly what it is about."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A dedicated page can rank for the book title, the topic, and the problem — three doors into your work instead of one crowded homepage."
+      },
+      {
+        "type": "h2",
+        "text": "Fix 2: Topic pages for the searches behind the books"
+      },
+      {
+        "type": "p",
+        "text": "Books are one asset. Your expertise is another. Topic pages — substantial, helpful pages about the subjects you write and speak on — capture readers who have never heard your name but urgently need what you know."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Choose topics from real reader questions**: the ones audiences ask after talks, in emails, and in reviews.",
+          "**Write each page to genuinely help**, then naturally introduce the book, speaking, or coaching that goes deeper.",
+          "**Link topic pages to book pages** and back, so Google sees a connected body of expertise rather than isolated posts.",
+          "**Keep titles descriptive.** A page titled with the reader's problem will outperform a clever headline Google cannot interpret."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This is how an author becomes findable between book launches, instead of depending entirely on social media reach and word of mouth."
+      },
+      {
+        "type": "h2",
+        "text": "Fix 3: Make the rest of the site support discovery"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**A speaking page** if you speak — organisers search for speakers by topic and location, and many author sites never mention speaking at all.",
+          "**Clear author identity signals**: consistent name, photo, biography, and book details across your site and profiles.",
+          "**Working contact routes.** A broken contact page or placeholder text quietly costs enquiries you never hear about.",
+          "**Reviews and endorsements beside each book**, where a deciding reader actually looks."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A simple order to build in"
+      },
+      {
+        "type": "p",
+        "text": "You do not need to rebuild everything at once. Start with your flagship book: one complete page that names its problem, its reader, and its buying path. Then add the topic page your audiences ask about most, linked to that book. Then work through the backlist, one title at a time, and add speaking and media pages as the structure grows. Each page is a permanent asset that keeps working between launches, interviews, and social posts — unlike a feed post that fades in a day. Authors who build this structure stop renting all of their visibility from platforms they do not control, and start owning the searches their readers already make."
+      },
+      {
+        "type": "h2",
+        "text": "An honest note"
+      },
+      {
+        "type": "p",
+        "text": "No honest provider can guarantee rankings or book sales. Google's results depend on competition and factors nobody controls. What dedicated book and topic pages do is remove the most common reason good authors are invisible: there is simply no page for Google to rank against the searches readers make every day."
+      },
+      {
+        "type": "h2",
+        "text": "Where Marvel Tech fits"
+      },
+      {
+        "type": "p",
+        "text": "We help authors and coaches build exactly this structure — see our [SEO for authors and coaches](https://marvel-tech-uk.vercel.app/seo-for-authors-and-coaches) page, or check [pricing](https://marvel-tech-uk.vercel.app/pricing). Every engagement starts with a free, short written breakdown of what we would change on your site and why. [Request your free breakdown](https://marvel-tech-uk.vercel.app/#contact) and judge the thinking for yourself."
+      },
+      {
+        "type": "p",
+        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+      }
+    ],
+    "datePublished": "2026-12-13"
+  },
+  {
+    "slug": "seo-for-life-coaches-get-found-in-your-city",
+    "path": "/insights/seo-for-life-coaches-get-found-in-your-city",
+    "title": "SEO for Life Coaches: How to Get Found in Your City",
+    "titleTag": "SEO for Life Coaches: Get Found in Your City | Marvel Tech",
+    "description": "Clients search for a coach in their city, not your name. How life and executive coaches build local pages, service pages, and proof that Google can rank.",
+    "kicker": "SEO for Coaches",
+    "excerpt": "Your city is missing from your homepage story — and so are the clients searching there. Here's the fix.",
+    "readMins": 3,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A prospective client in your city is searching right now: \"life coach near me\", \"executive coach in [your city]\", \"career coach for senior leaders\". Google shows a handful of coaches. If you are not among them, that enquiry — often a high-value, long-term client — goes to someone else."
+      },
+      {
+        "type": "p",
+        "text": "When we review coach websites, the pattern repeats: a beautiful homepage about transformation, a biography full of credentials, and almost nothing that tells Google where the coach works, whom they serve, or what specific problems they solve. The expertise is real. The signals are missing."
+      },
+      {
+        "type": "h2",
+        "text": "The real problem: Google can't match what you never say"
+      },
+      {
+        "type": "p",
+        "text": "Google ranks pages against searches. A homepage that never names your city cannot rank for city searches. A services section that lists \"coaching\" in general cannot rank for executive coaching, career transition, or leadership presence — the specific searches clients actually make."
+      },
+      {
+        "type": "p",
+        "text": "Many coaches assume clients find them through referrals and social media alone. Referrals matter, but the referred prospect still Googles you before booking a call — and the stranger searching with intent and budget is the client your competitors are quietly winning."
+      },
+      {
+        "type": "h2",
+        "text": "Fix 1: Put your city in the story"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Name your base clearly** on the homepage and about page: where you are, where you coach in person, and where you work online.",
+          "**Build a dedicated city page** — \"Executive Coaching in [Your City]\" — with local proof, client types, and how sessions work.",
+          "**Set up and maintain your Google Business Profile** with the right categories, services, photos, and reviews, so you can appear in map results.",
+          "**Keep details consistent** across your website and profiles. Mixed names, numbers, or locations create doubt in Google and in clients."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Only claim places you genuinely serve. One strong page for your real city beats thin pages for twenty cities you rarely visit."
+      },
+      {
+        "type": "h2",
+        "text": "Fix 2: One page per service and audience"
+      },
+      {
+        "type": "p",
+        "text": "\"Coaching\" is not a search. Clients search their situation."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Separate pages for each offer**: executive coaching, career coaching, leadership development, group programs — each written around that client's problem.",
+          "**Name the audience** on each page: senior leaders, founders, professionals in transition. Specificity is what converts.",
+          "**Describe the process and outcomes** honestly, without guaranteed-result language no ethical coach would make.",
+          "**Link pages together** so Google understands your full expertise, and every page carries a clear, low-friction next step — a discovery call, not a maze."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Fix 3: Put proof where decisions happen"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Credentials in headings, not footnotes.** Qualifications, institutions, and years of practice should be visible where a scanning client looks.",
+          "**Testimonials beside the relevant service**, attributed properly, rather than buried on a page few visitors open.",
+          "**Helpful topic content** answering the questions clients ask before they hire — presence, judgement, difficult conversations, career crossroads.",
+          "**A working contact route** with a reply-time expectation. Broken forms and placeholder text cost enquiries silently."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Reviews: the local signal coaches neglect"
+      },
+      {
+        "type": "p",
+        "text": "For local searches, reviews carry unusual weight. A coach with a steady flow of recent, genuine Google reviews looks active and trusted beside a competitor with none — to Google and to the client choosing between you. Ask systematically after good outcomes, make leaving a review effortless with a direct link, and reply to every review professionally. Never invent or incentivise reviews dishonestly; apart from the ethics, platforms remove them and clients can tell. The same discipline applies on your website: real words from real clients, attributed as fully as confidentiality allows, placed beside the service they describe."
+      },
+      {
+        "type": "h2",
+        "text": "An honest note"
+      },
+      {
+        "type": "p",
+        "text": "Nobody can guarantee rankings or a full client roster, and any provider promising either should be questioned hard. What local and service pages do is make you matchable: when a client in your city searches for exactly what you do, Google finally has a page that proves you are the answer."
+      },
+      {
+        "type": "h2",
+        "text": "Where Marvel Tech fits"
+      },
+      {
+        "type": "p",
+        "text": "We build this structure for coaches and authors — see [SEO for authors and coaches](https://marvel-tech-uk.vercel.app/seo-for-authors-and-coaches) and our [pricing](https://marvel-tech-uk.vercel.app/pricing). Start with a free, short written breakdown of your site: what is missing, what it costs you, and what we would fix first. [Request your free breakdown](https://marvel-tech-uk.vercel.app/#contact)."
+      },
+      {
+        "type": "p",
+        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+      }
+    ],
+    "datePublished": "2026-12-13"
+  },
+  {
+    "slug": "ai-video-ads-for-shopify-stores-product-videos-that-sell",
+    "path": "/insights/ai-video-ads-for-shopify-stores-product-videos-that-sell",
+    "title": "AI Video Ads for Shopify Stores: Product Videos That Actually Sell",
+    "titleTag": "AI Video Ads for Shopify Stores | Marvel Tech",
+    "description": "Static product photos compete against video everywhere. How Shopify stores use AI video ads — hooks, angles, and variations — to stop the scroll and sell.",
+    "kicker": "AI Video Ads",
+    "excerpt": "Your product photos are competing against video in every feed. AI video ads close that gap without a film crew.",
+    "readMins": 3,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Open Instagram or TikTok and watch how products are sold now: movement, demonstration, a hook in the first second. Then look at most Shopify product pages — static photos on a white background, waiting for a customer who has been trained by video to expect more."
+      },
+      {
+        "type": "p",
+        "text": "That gap is where sales leak. Not because the product is weak, but because the creative never earns the click. AI video ads exist to close that gap quickly and affordably — if they are built around selling, not just looking impressive."
+      },
+      {
+        "type": "h2",
+        "text": "Why static imagery struggles"
+      },
+      {
+        "type": "p",
+        "text": "A photo shows what a product looks like. Video shows what it does, how it feels to use, the problem it solves, and the moment it solves it. In a feed, motion stops the scroll; on a product page, demonstration answers the questions photos leave open — size, texture, application, result."
+      },
+      {
+        "type": "p",
+        "text": "Traditional product video solved this, but at a cost and speed most independent stores cannot sustain: shoots, models, locations, editing, and reshoots for every variation. So stores posted photos and hoped. AI-assisted production changes the economics — which is precisely why it needs a strategy, not just a tool."
+      },
+      {
+        "type": "h2",
+        "text": "What makes an AI video ad sell"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**A hook in the first second.** The opening frame must name the problem or show the transformation. If viewers need patience to understand the product, they are already gone.",
+          "**One angle per video.** Problem-solution, demonstration, comparison, unboxing, routine — each video argues one reason to buy, clearly.",
+          "**The product in use, not just on display.** Hands, context, scale, and result build the confidence a packshot cannot.",
+          "**Captions and text on screen**, because much viewing happens muted, and the message must survive silence.",
+          "**A clear next step** matched to the store: the exact product, the offer, and where to tap."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Variations are the real advantage"
+      },
+      {
+        "type": "p",
+        "text": "The deepest advantage of AI video is not one beautiful ad. It is testing. The same product can carry several hooks, openings, and angles, produced fast enough to learn which message your audience actually responds to — then put budget behind the winner instead of guessing."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Test hooks first**: different opening lines against the same footage reveal what your buyers care about.",
+          "**Test angles second**: problem, proof, and lifestyle versions of the same product speak to different buyers.",
+          "**Refresh before fatigue**: when performance fades, new variations revive a proven product without a new shoot.",
+          "**Feed every channel**: product pages, Instagram, TikTok, and ads can share one creative pipeline instead of four separate efforts."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Start with your best products, not your whole catalogue"
+      },
+      {
+        "type": "p",
+        "text": "The smartest first move is narrow: choose the products with proven demand, healthy margins, and a clear visual story, and build video around those. A hero product with several tested hooks teaches you more — about your audience, your angles, and your store — than thin creative spread across fifty listings. Once a winning angle emerges, extend it to bundles, collections, and seasonal campaigns, and let the product page itself carry the video so paid clicks land on proof, not just photos. Stores that treat video as a testing system, rather than a one-off asset, are the ones that keep improving month after month."
+      },
+      {
+        "type": "h2",
+        "text": "What AI video will not do — honestly"
+      },
+      {
+        "type": "p",
+        "text": "No honest provider can guarantee sales, return on ad spend, or viral reach. Creative is one variable among product, price, offer, targeting, and the store experience itself. A weak product page will waste good video; exaggerated claims will damage trust and can breach advertising rules. AI video works when the fundamentals are sound and the creative finally matches the product's quality."
+      },
+      {
+        "type": "p",
+        "text": "It also is not a replacement for authenticity where that matters — real reviews, real customer content, and honest product information still carry weight no generated video should fake."
+      },
+      {
+        "type": "h2",
+        "text": "Where Marvel Tech fits"
+      },
+      {
+        "type": "p",
+        "text": "We create AI video ad packages for Shopify and ecommerce stores — hooks, angles, and variations built for testing. See [AI video ads for Shopify stores](https://marvel-tech-uk.vercel.app/ai-video-ads-for-shopify-stores) and [pricing](https://marvel-tech-uk.vercel.app/pricing), with packages from £300. Start with a free, short written breakdown of the video concepts we would create for your best products. [Request your free breakdown](https://marvel-tech-uk.vercel.app/#contact)."
+      },
+      {
+        "type": "p",
+        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+      }
+    ],
+    "datePublished": "2026-12-13"
   }
 ];
 

@@ -28,6 +28,9 @@ export default function handler(req, res) {
     '/insights/why-builders-dont-show-up-on-google',
     '/insights/google-business-profile-for-builders-checklist',
     '/insights/how-much-does-seo-cost-small-construction-business',
+    '/insights/why-authors-books-dont-show-up-on-google',
+    '/insights/seo-for-life-coaches-get-found-in-your-city',
+    '/insights/ai-video-ads-for-shopify-stores-product-videos-that-sell',
     '/privacy-policy',
     '/terms-of-service',
   ];

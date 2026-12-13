@@ -13,6 +13,9 @@ export type RoutePath =
   | '/insights/why-builders-dont-show-up-on-google'
   | '/insights/google-business-profile-for-builders-checklist'
   | '/insights/how-much-does-seo-cost-small-construction-business'
+  | '/insights/why-authors-books-dont-show-up-on-google'
+  | '/insights/seo-for-life-coaches-get-found-in-your-city'
+  | '/insights/ai-video-ads-for-shopify-stores-product-videos-that-sell'
   | '/privacy-policy'
   | '/terms-of-service';
 
@@ -75,7 +78,7 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
   '/insights': {
     title: 'Insights | MARVEL TECH',
     description:
-      'Honest, plain-English guidance for construction firms on SEO, local search and what digital growth actually costs — no invented statistics, no ranking guarantees.',
+      'Honest, plain-English guidance for construction firms, authors, coaches and Shopify stores on SEO, local search, AI video and what digital growth actually costs — no invented statistics, no guarantees.',
   },
   '/insights/why-builders-dont-show-up-on-google': {
     title: "Why Builders Don't Show Up on Google — 3 Fixes That Matter | Marvel Tech",
@@ -91,6 +94,21 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'How Much Does SEO Cost for a Small Construction Business? | Marvel Tech',
     description:
       'SEO pricing explained for builders and small construction firms: the common pricing models, what actually drives cost, red flags to avoid, and how to judge value without guarantees.',
+  },
+  '/insights/why-authors-books-dont-show-up-on-google': {
+    title: "Why Authors' Books Don't Show Up on Google | Marvel Tech",
+    description:
+      "Readers search their problem, not your name. Why authors stay invisible on Google, and how dedicated book and topic pages turn searches into readers and buyers.",
+  },
+  '/insights/seo-for-life-coaches-get-found-in-your-city': {
+    title: "SEO for Life Coaches: Get Found in Your City | Marvel Tech",
+    description:
+      "Clients search for a coach in their city, not your name. How life and executive coaches build local pages, service pages, and proof that Google can rank.",
+  },
+  '/insights/ai-video-ads-for-shopify-stores-product-videos-that-sell': {
+    title: "AI Video Ads for Shopify Stores | Marvel Tech",
+    description:
+      "Static product photos compete against video everywhere. How Shopify stores use AI video ads \u2014 hooks, angles, and variations \u2014 to stop the scroll and sell.",
   },
   '/privacy-policy': {
     title: 'Privacy Policy | MARVEL TECH',
