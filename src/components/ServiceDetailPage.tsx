@@ -183,6 +183,38 @@ export function ServiceDetailPage({
           </div>
         </div>
       </div>
+      {(path === '/services/seo-organic-growth' ||
+        path === '/services/ai-video-ads-reels' ||
+        path === '/services/shopify-store-development') && (
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mt-20 border-t border-[#F5F1E8]/10 pt-12">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">Who We Help</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {(path === '/services/seo-organic-growth'
+                ? [
+                    { slug: '/seo-for-construction-companies' as RoutePath, label: 'SEO for Construction Companies' },
+                    { slug: '/seo-for-authors-and-coaches' as RoutePath, label: 'SEO for Authors & Coaches' },
+                  ]
+                : [
+                    { slug: '/ai-video-ads-for-shopify-stores' as RoutePath, label: 'AI Video Ads for Shopify Stores' },
+                  ]
+              ).map((item) => (
+                <a
+                  key={item.slug}
+                  href={item.slug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.slug);
+                  }}
+                  className="border border-[#F5F1E8]/15 bg-[#171717] px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#A7A198] hover:border-[#C6A15B] hover:text-[#F5F1E8] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {path === '/services/seo-organic-growth' && (
         <FaqSection items={SEO_FAQS} heading="SEO Questions, Answered Honestly." onNavigate={onNavigate} showBreakdownCta />
       )}

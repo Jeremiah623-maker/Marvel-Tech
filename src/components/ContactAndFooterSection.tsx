@@ -510,6 +510,24 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                   Website Speed Optimization
                 </a>
               </li>
+              {[
+                { label: 'SEO for Construction Companies', path: '/seo-for-construction-companies' as RoutePath },
+                { label: 'SEO for Authors & Coaches', path: '/seo-for-authors-and-coaches' as RoutePath },
+                { label: 'AI Video Ads for Shopify Stores', path: '/ai-video-ads-for-shopify-stores' as RoutePath },
+              ].map((link) => (
+                <li key={link.path}>
+                  <a
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.path);
+                    }}
+                    className="hover:text-[#F5F1E8] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

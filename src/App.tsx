@@ -18,6 +18,8 @@ import { FaqSection, GENERAL_FAQS } from './components/FaqSection';
 import { NotFoundPage } from './components/NotFoundPage';
 import { InsightsIndexPage, InsightArticlePage } from './components/InsightsPages';
 import { PricingPage } from './components/PricingPage';
+import { NichePage, NicheSection } from './components/NichePage';
+import { NICHE_PAGES } from './data/nichePagesData';
 import { INSIGHT_BY_PATH } from './data/insightsData';
 import { ROUTE_META, SERVICE_PAGES, type RoutePath } from './data/marvelTechData';
 
@@ -153,6 +155,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const isServicePage = currentPath in SERVICE_PAGES;
   const insightArticle = INSIGHT_BY_PATH[currentPath];
   const isPricingPage = currentPath === '/pricing';
+  const isNichePage = currentPath in NICHE_PAGES;
   const isInsightsIndex = currentPath === '/insights';
   const isPrivacyPage = currentPath === '/privacy-policy';
   const isTermsPage = currentPath === '/terms-of-service';
@@ -169,6 +172,12 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             path={currentPath}
             onNavigate={handleNavigate}
             onStartProjectForService={handleSelectServiceForInquiry}
+          />
+        ) : isNichePage ? (
+          <NichePage
+            path={currentPath}
+            onNavigate={handleNavigate}
+            onSelectServiceForInquiry={handleSelectServiceForInquiry}
           />
         ) : isPricingPage ? (
           <PricingPage
@@ -190,6 +199,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             <SelectedWorkSection onSelectServiceForInquiry={handleSelectServiceForInquiry} />
             <ExpertiseAndAboutSection onNavigate={handleNavigate} />
             <TrustAndProcessSection />
+            <NicheSection onNavigate={handleNavigate} />
             <ReviewsSection />
             <FaqSection items={GENERAL_FAQS} onNavigate={handleNavigate} showBreakdownCta />
             <FinalCtaAndContactSection

@@ -6,6 +6,9 @@ export type RoutePath =
   | '/services/ai-video-ads-reels'
   | '/services/website-speed-optimization'
   | '/pricing'
+  | '/seo-for-construction-companies'
+  | '/seo-for-authors-and-coaches'
+  | '/ai-video-ads-for-shopify-stores'
   | '/insights'
   | '/insights/why-builders-dont-show-up-on-google'
   | '/insights/google-business-profile-for-builders-checklist'
@@ -53,6 +56,21 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Pricing & Packages | MARVEL TECH',
     description:
       'Honest starting prices for premium websites from £850, SEO from £450/month and AI video ads from £300. No invented results, no guarantees — every engagement starts with a free written breakdown.',
+  },
+  '/seo-for-construction-companies': {
+    title: 'SEO for Construction Companies | MARVEL TECH',
+    description:
+      'SEO for construction companies, builders and remodelers in the UK and US: dedicated service and location pages, Google Business Profile optimisation and reviews that show up where homeowners search. Free written breakdown, no ranking guarantees.',
+  },
+  '/seo-for-authors-and-coaches': {
+    title: 'SEO for Authors and Coaches | MARVEL TECH',
+    description:
+      'SEO for authors, book writers and life coaches: dedicated pages for your books, programs and expertise so readers and clients searching their problem can find you. Free written breakdown, no sales guarantees.',
+  },
+  '/ai-video-ads-for-shopify-stores': {
+    title: 'AI Video Ads for Shopify Stores | MARVEL TECH',
+    description:
+      'AI-assisted product video ads for Shopify and ecommerce stores: hooks, angles and variations built for testing on Instagram, TikTok and Facebook. Packages from £300, no ROAS guarantees.',
   },
   '/insights': {
     title: 'Insights | MARVEL TECH',
