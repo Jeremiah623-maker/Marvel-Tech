@@ -140,8 +140,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     inquiryValue: 'Website Design & Development',
     summary:
       'Bespoke business websites, WordPress platforms, and responsive digital flagships engineered for clarity, speed, and lasting authority.',
-    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
-    imageAlt: 'Luxury editorial website presented on a frameless matte-black monitor over honed dark stone',
+    image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Web designer workspace with website designs on monitor, tablet and phone',
   },
   {
     number: '02',
@@ -150,8 +150,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     inquiryValue: 'Shopify Store Design & Development',
     summary:
       'Tailored Shopify storefronts, custom theme architecture, and seamless commerce setup designed to elevate online retail experiences.',
-    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
-    imageAlt: 'Luxury botanical skincare Shopify storefront across desktop and mobile displays',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Premium clothing store interior with curated rails and warm lighting',
   },
   {
     number: '03',
@@ -160,8 +160,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     inquiryValue: 'SEO & Organic Growth',
     summary:
       'Technical precision, structured site architecture, and intentional search strategy built for steady, sustainable organic visibility.',
-    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
-    imageAlt: 'Dark charcoal organic search analytics workspace with subtle champagne-gold trend curves',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Laptop showing website analytics and growth charts',
   },
   {
     number: '04',
@@ -170,8 +170,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     inquiryValue: 'AI Video Ads & Social Media Reels',
     summary:
       'Refined AI-assisted product films and short-form social reels crafted to capture attention and elevate brand storytelling.',
-    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
-    imageAlt: 'Vertical luxury product video advertisement screens in dark anodized studio frames',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Video editing timeline on a professional editing screen',
   },
 ];
 
@@ -222,8 +222,8 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
       { title: 'Engineering', detail: 'Build in WordPress, Elementor, or modern web stacks with clean, semantic markup.' },
       { title: 'Verification', detail: 'Validate responsiveness, accessibility contrast, form delivery, and Core Web Vitals.' },
     ],
-    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
-    imageAlt: 'Luxury architectural web design showcase on matte-black display',
+    image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Web design workspace with designs across monitor and tablet',
   },
   '/services/shopify-store-development': {
     slug: '/services/shopify-store-development',
@@ -260,8 +260,8 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
       { title: 'Commerce Setup', detail: 'Configure payment gateways, shipping logic, and vetted app integrations cleanly.' },
       { title: 'Launch Readiness', detail: 'Audit cart interactions, mobile ergonomics, and page load responsiveness.' },
     ],
-    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
-    imageAlt: 'Curated Shopify luxury fragrance storefront on desktop and smartphone',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Premium retail store interior representing ecommerce brands',
   },
   '/services/seo-organic-growth': {
     slug: '/services/seo-organic-growth',
@@ -299,8 +299,8 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
       { title: 'On-Page Refinement', detail: 'Polish titles, descriptions, internal links, image alt text, and structured schema.' },
       { title: 'Clear Reporting', detail: 'Deliver actionable insights and transparent progress—never fabricated guarantees.' },
     ],
-    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
-    imageAlt: 'Calm dark-mode search analytics and SEO audit display',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Analytics dashboard on a laptop for SEO reporting',
     note: 'Ethical SEO Commitment: Search engine rankings depend on algorithms, competition, and long-term content value. Marvel Tech implements disciplined technical and on-page best practices without promising guaranteed rankings.',
   },
   '/services/ai-video-ads-reels': {
@@ -333,8 +333,8 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
       { title: 'Editorial Pacing', detail: 'Cut rhythm, sound cues, and clean captions for effortless mobile viewing.' },
       { title: 'Campaign Delivery', detail: 'Deliver platform-calibrated vertical and square exports ready to deploy.' },
     ],
-    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
-    imageAlt: 'Vertical luxury product video reels displayed in dark aluminum studio frames',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Professional video editing timeline for ad creative',
   },
   '/services/website-speed-optimization': {
     slug: '/services/website-speed-optimization',
@@ -363,8 +363,8 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
       { title: 'Visual Stability', detail: 'Lock image dimensions and font swaps so layouts never jump during load.' },
       { title: 'Handover Summary', detail: 'Re-test key metrics and document every improvement delivered.' },
     ],
-    image: '/src/assets/images/luxury_hero_studio_1796863761834.jpg',
-    imageAlt: 'Luxury creative technology studio display showcasing refined web architecture',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop',
+    imageAlt: 'Modern city skyscrapers photographed from below',
   },
 };
 
@@ -398,8 +398,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Web Design',
     classification: 'Concept Showcase',
     tools: ['WordPress', 'Custom CSS', 'Responsive UI/UX', 'Technical SEO'],
-    image: '/src/assets/images/luxury_web_editorial_1796863762195.jpg',
-    imageAlt: 'Valerian & Co. architectural website displayed on a frameless studio monitor',
+    image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Website design displayed across monitor, tablet and phone',
     beforeAfter: {
       beforeTitle: 'Legacy Site (Before)',
       beforePoints: [
@@ -433,8 +433,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Shopify',
     classification: 'Concept Showcase',
     tools: ['Shopify', 'Theme Customization', 'Collection Architecture', 'Speed Tuning'],
-    image: '/src/assets/images/luxury_shopify_atelier_1796863762794.jpg',
-    imageAlt: 'Aura Botanica luxury fragrance Shopify storefront on desktop and smartphone',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Premium clothing store interior for Shopify ecommerce',
     beforeAfter: {
       beforeTitle: 'Unmodified Theme (Before)',
       beforePoints: [
@@ -468,8 +468,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'SEO',
     classification: 'Demonstration Project',
     tools: ['Google Search Console', 'Schema.org JSON-LD', 'Technical Audit', 'Keyword Mapping'],
-    image: '/src/assets/images/luxury_seo_editorial_1796863763598.jpg',
-    imageAlt: 'Dark editorial search visibility dashboard on studio display',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Search analytics charts on a laptop screen',
     caseStudy: {
       overview:
         'A reference demonstration showing how Marvel Tech structures technical SEO audits, clean URL hierarchies, and organic visibility reporting.',
@@ -489,8 +489,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'AI Video',
     classification: 'Concept Showcase',
     tools: ['AI Video Generation', 'Editorial Cutting', 'Color Grading', 'Social Ad Specs'],
-    image: '/src/assets/images/luxury_video_campaign_1796863763425.jpg',
-    imageAlt: 'Vertical luxury watch and fragrance video ad reels displayed in studio frames',
+    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Video ad editing timeline in a dark studio',
     caseStudy: {
       overview:
         'A creative showcase demonstrating how luxury product brands can produce atmospheric short-form video advertisements tailored for modern vertical feeds.',

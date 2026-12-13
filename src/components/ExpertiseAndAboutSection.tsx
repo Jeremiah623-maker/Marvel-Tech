@@ -90,8 +90,8 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
             <div className="lg:col-span-6">
               <div className="aspect-[4/3] w-full overflow-hidden border border-[#F5F1E8]/10 bg-[#171717]">
                 <ResilientImage
-                  src="/src/assets/images/luxury_about_atelier_1796863762569.jpg"
-                  alt="Marvel Tech luxury creative studio interior with warm natural light"
+                  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop"
+                  alt="Modern premium office interior with glass walls and natural light"
                   className="h-full w-full object-cover"
                 />
               </div>

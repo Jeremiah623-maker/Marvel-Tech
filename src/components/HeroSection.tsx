@@ -13,7 +13,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     >
       {/* Full-bleed luxury hero image */}
       <img
-        src="/src/assets/images/luxury_hero_studio_1796863761834.jpg"
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop"
         alt=""
         aria-hidden="true"
         width={1376}
