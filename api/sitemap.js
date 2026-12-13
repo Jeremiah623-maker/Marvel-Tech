@@ -20,6 +20,7 @@ export default function handler(req, res) {
     '/services/seo-organic-growth',
     '/services/ai-video-ads-reels',
     '/services/website-speed-optimization',
+    '/pricing',
     '/insights',
     '/insights/why-builders-dont-show-up-on-google',
     '/insights/google-business-profile-for-builders-checklist',

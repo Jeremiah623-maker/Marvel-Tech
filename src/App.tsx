@@ -17,6 +17,7 @@ import { LegalPage } from './components/LegalPage';
 import { FaqSection, GENERAL_FAQS } from './components/FaqSection';
 import { NotFoundPage } from './components/NotFoundPage';
 import { InsightsIndexPage, InsightArticlePage } from './components/InsightsPages';
+import { PricingPage } from './components/PricingPage';
 import { INSIGHT_BY_PATH } from './data/insightsData';
 import { ROUTE_META, SERVICE_PAGES, type RoutePath } from './data/marvelTechData';
 
@@ -151,6 +152,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
   const isServicePage = currentPath in SERVICE_PAGES;
   const insightArticle = INSIGHT_BY_PATH[currentPath];
+  const isPricingPage = currentPath === '/pricing';
   const isInsightsIndex = currentPath === '/insights';
   const isPrivacyPage = currentPath === '/privacy-policy';
   const isTermsPage = currentPath === '/terms-of-service';
@@ -167,6 +169,11 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             path={currentPath}
             onNavigate={handleNavigate}
             onStartProjectForService={handleSelectServiceForInquiry}
+          />
+        ) : isPricingPage ? (
+          <PricingPage
+            onNavigate={handleNavigate}
+            onSelectServiceForInquiry={handleSelectServiceForInquiry}
           />
         ) : isInsightsIndex ? (
           <InsightsIndexPage onNavigate={handleNavigate} />

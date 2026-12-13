@@ -427,6 +427,23 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               ))}
+              {[
+                { label: 'Pricing', path: '/pricing' as RoutePath },
+                { label: 'Insights', path: '/insights' as RoutePath },
+              ].map((link) => (
+                <li key={link.path}>
+                  <a
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.path);
+                    }}
+                    className="hover:text-[#F5F1E8] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

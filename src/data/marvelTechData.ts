@@ -5,6 +5,7 @@ export type RoutePath =
   | '/services/seo-organic-growth'
   | '/services/ai-video-ads-reels'
   | '/services/website-speed-optimization'
+  | '/pricing'
   | '/insights'
   | '/insights/why-builders-dont-show-up-on-google'
   | '/insights/google-business-profile-for-builders-checklist'
@@ -47,6 +48,11 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Website Speed Optimization | MARVEL TECH',
     description:
       'Core Web Vitals performance tuning, asset optimization, and layout stabilization for fast, responsive WordPress and Shopify experiences.',
+  },
+  '/pricing': {
+    title: 'Pricing & Packages | MARVEL TECH',
+    description:
+      'Honest starting prices for premium websites from £850, SEO from £450/month and AI video ads from £300. No invented results, no guarantees — every engagement starts with a free written breakdown.',
   },
   '/insights': {
     title: 'Insights | MARVEL TECH',

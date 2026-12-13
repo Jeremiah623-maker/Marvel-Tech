@@ -12,6 +12,7 @@ const NAV_LINKS: { label: string; hash?: string; path?: RoutePath }[] = [
   { label: 'Services', hash: '#services' },
   { label: 'About', hash: '#about' },
   { label: 'Process', hash: '#process' },
+  { label: 'Pricing', path: '/pricing' },
   { label: 'Insights', path: '/insights' },
   { label: 'Contact', hash: '#contact' },
 ];
