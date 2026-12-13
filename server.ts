@@ -236,6 +236,10 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     '/services/seo-organic-growth',
     '/services/ai-video-ads-reels',
     '/services/website-speed-optimization',
+    '/insights',
+    '/insights/why-builders-dont-show-up-on-google',
+    '/insights/google-business-profile-for-builders-checklist',
+    '/insights/how-much-does-seo-cost-small-construction-business',
     '/privacy-policy',
     '/terms-of-service',
   ];
@@ -246,7 +250,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     <loc>${baseUrl}${route}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : '0.4'}</priority>
+    <priority>${route === '/' ? '1.0' : route.startsWith('/services/') ? '0.9' : route.startsWith('/insights') ? '0.7' : '0.4'}</priority>
   </url>`
     )
     .join('\n');

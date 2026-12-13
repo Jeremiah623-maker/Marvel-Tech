@@ -7,11 +7,12 @@ interface NavbarProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
 }
 
-const NAV_LINKS: { label: string; hash: string }[] = [
+const NAV_LINKS: { label: string; hash?: string; path?: RoutePath }[] = [
   { label: 'Work', hash: '#work' },
   { label: 'Services', hash: '#services' },
   { label: 'About', hash: '#about' },
   { label: 'Process', hash: '#process' },
+  { label: 'Insights', path: '/insights' },
   { label: 'Contact', hash: '#contact' },
 ];
 
@@ -28,6 +29,15 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const handleLinkClick = (hash: string) => {
     setMobileOpen(false);
     onNavigate('/', hash);
+  };
+
+  const handleNavItem = (item: { hash?: string; path?: RoutePath }) => {
+    setMobileOpen(false);
+    if (item.path) {
+      onNavigate(item.path);
+    } else if (item.hash) {
+      onNavigate('/', item.hash);
+    }
   };
 
   return (
@@ -72,11 +82,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((item) => (
             <a
-              key={item.hash}
-              href={`/${item.hash}`}
+              key={item.label}
+              href={item.path ?? `/${item.hash}`}
               onClick={(e) => {
                 e.preventDefault();
-                handleLinkClick(item.hash);
+                handleNavItem(item);
               }}
               className="text-xs uppercase tracking-[0.16em] text-[#A7A198] hover:text-[#F5F1E8] transition-colors duration-200 whitespace-nowrap shrink-0 relative py-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-[#C6A15B] after:transition-all after:duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] rounded-sm"
             >
@@ -116,11 +126,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col px-6 py-5 gap-1">
             {NAV_LINKS.map((item) => (
               <a
-                key={item.hash}
-                href={`/${item.hash}`}
+                key={item.label}
+                href={item.path ?? `/${item.hash}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleLinkClick(item.hash);
+                  handleNavItem(item);
                 }}
                 className="py-3 text-xs uppercase tracking-[0.18em] text-[#A7A198] hover:text-[#F5F1E8] transition-colors min-h-[44px] flex items-center"
               >

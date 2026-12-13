@@ -5,6 +5,10 @@ export type RoutePath =
   | '/services/seo-organic-growth'
   | '/services/ai-video-ads-reels'
   | '/services/website-speed-optimization'
+  | '/insights'
+  | '/insights/why-builders-dont-show-up-on-google'
+  | '/insights/google-business-profile-for-builders-checklist'
+  | '/insights/how-much-does-seo-cost-small-construction-business'
   | '/privacy-policy'
   | '/terms-of-service';
 
@@ -43,6 +47,26 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Website Speed Optimization | MARVEL TECH',
     description:
       'Core Web Vitals performance tuning, asset optimization, and layout stabilization for fast, responsive WordPress and Shopify experiences.',
+  },
+  '/insights': {
+    title: 'Insights | MARVEL TECH',
+    description:
+      'Honest, plain-English guidance for construction firms on SEO, local search and what digital growth actually costs — no invented statistics, no ranking guarantees.',
+  },
+  '/insights/why-builders-dont-show-up-on-google': {
+    title: "Why Builders Don't Show Up on Google — 3 Fixes That Matter | Marvel Tech",
+    description:
+      'Your building firm does great work, but Google sends enquiries to competitors. Here are the three fixes that matter most: service pages, local signals, and visible proof.',
+  },
+  '/insights/google-business-profile-for-builders-checklist': {
+    title: 'Google Business Profile for Builders: A Complete Checklist | Marvel Tech',
+    description:
+      'Your Google Business Profile is often the first thing homeowners see. A complete, honest checklist for builders and construction firms — setup, categories, reviews, photos, and what to avoid.',
+  },
+  '/insights/how-much-does-seo-cost-small-construction-business': {
+    title: 'How Much Does SEO Cost for a Small Construction Business? | Marvel Tech',
+    description:
+      'SEO pricing explained for builders and small construction firms: the common pricing models, what actually drives cost, red flags to avoid, and how to judge value without guarantees.',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | MARVEL TECH',
