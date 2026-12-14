@@ -9,11 +9,13 @@ interface HeroSectionProps {
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
   const ref = useRef<HTMLElement>(null);
+  const rafRef = useRef(0);
   const onPointerMove = (e: React.PointerEvent) => {
-    const el = ref.current; if (!el || e.pointerType !== 'mouse') return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', String(((e.clientX-r.left)/r.width-.5)*2));
-    el.style.setProperty('--my', String(((e.clientY-r.top)/r.height-.5)*2));
+    const el = ref.current; if (!el || e.pointerType !== 'mouse' || rafRef.current) return;
+    const x = (e.clientX / window.innerWidth - .5) * 2;
+    const y = (e.clientY / window.innerHeight - .5) * 2;
+    rafRef.current = requestAnimationFrame(() => { rafRef.current = 0;
+      el.style.setProperty('--mx', String(x)); el.style.setProperty('--my', String(y)); });
   };
   return (
     <section ref={ref} onPointerMove={onPointerMove}
@@ -22,14 +24,16 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     >
       {/* Full-bleed luxury hero image */}
       <img
-        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=1280&auto=format&fit=crop"
+        srcSet="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=640&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=1024&auto=format&fit=crop 1024w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=75&w=1600&auto=format&fit=crop 1600w"
+        sizes="100vw"
         alt=""
         aria-hidden="true"
         width={1376}
         height={768}
         fetchPriority="high"
         loading="eager"
-        decoding="sync"
+        decoding="async"
         referrerPolicy="no-referrer"
         className="hero-zoom hero-depth absolute inset-0 h-[112%] w-full object-cover [--depth:-14px]"
       />
@@ -44,7 +48,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/3 h-[560px] w-[720px] rounded-full bg-radial from-[#C6A15B]/[0.14] via-[#C6A15B]/[0.04] to-transparent blur-3xl"
+        className="pointer-events-none absolute -left-40 top-1/3 hidden h-[560px] w-[720px] lg:block rounded-full bg-radial from-[#C6A15B]/[0.14] via-[#C6A15B]/[0.04] to-transparent blur-3xl"
       />
       <div aria-hidden="true" className="hero-mesh pointer-events-none absolute -inset-[12%]" />
       <div aria-hidden="true" className="hero-grid hero-depth pointer-events-none absolute inset-0 [--depth:8px]" />
@@ -57,7 +61,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         className="pointer-events-none absolute inset-4 border border-[#C6A15B]/[0.18] sm:inset-6 lg:inset-8"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10 lg:pb-20 lg:pt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-36 lg:px-10 lg:pb-20 lg:pt-24">
         <div className="hero-rise hero-copy max-w-4xl">
           <div className="flex items-center gap-4">
             <span aria-hidden="true" className="h-px w-12 bg-[#C6A15B]" />
@@ -66,7 +70,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </p>
           </div>
 
-          <h1 className="hero-title mt-8 font-serif text-[clamp(3.4rem,9vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
+          <h1 className="hero-title mt-8 font-serif text-[clamp(2.85rem,11.5vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
             <span className="line-mask"><span className="line-reveal">Digital Excellence,</span></span>
             <span className="line-mask"><span className="line-reveal gold-shine italic">Crafted for Growth.</span></span>
           </h1>
@@ -77,14 +81,14 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             visibility into enquiries.
           </p>
 
-          <div className="mt-12 flex flex-wrap items-center gap-5">
+          <div className="mt-10 flex flex-col items-stretch gap-4 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
             <a
               href="/#contact"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/', '#contact');
               }}
-              className="inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-9 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0B0B] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
+              className="inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-6 py-4 text-center text-xs uppercase tracking-[0.14em] font-semibold text-[#0B0B0B] sm:px-9 sm:tracking-[0.18em] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
             >
               Request Your Free Breakdown
             </a>
@@ -95,7 +99,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 e.preventDefault();
                 onNavigate('/', '#services');
               }}
-              className="group inline-flex min-h-[54px] items-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/35 px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#F5F1E8] backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
+              className="group inline-flex min-h-[54px] items-center justify-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/55 px-6 py-4 text-xs uppercase tracking-[0.14em] font-semibold text-[#F5F1E8] sm:px-8 sm:tracking-[0.18em] lg:backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
             >
               <span>Explore Services</span>
               <ArrowRight
@@ -104,7 +108,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               />
             </a>
           </div>
-          <div className="hero-stats mt-14 flex flex-wrap gap-x-10 gap-y-5 border-t border-[#C6A15B]/25 pt-7">
+          <div className="hero-stats mt-10 grid grid-cols-3 gap-x-4 gap-y-5 sm:mt-14 sm:flex sm:flex-wrap sm:gap-x-10 gap-y-5 border-t border-[#C6A15B]/25 pt-7">
             <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="5">5</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Core services</p></div>
             <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="2">2</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Markets — UK &amp; US</p></div>
             <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="1">1</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Digital partner</p></div>

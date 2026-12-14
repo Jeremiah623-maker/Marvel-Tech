@@ -143,9 +143,18 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     els.forEach((el) => io.observe(el));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.premium-card'));
-    const onMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; el.style.setProperty('--px', `${x*100}%`); el.style.setProperty('--py', `${y*100}%`); el.style.setProperty('--ry', `${(x-.5)*5}deg`); el.style.setProperty('--rx', `${(.5-y)*5}deg`); };
-    cards.forEach((c) => c.addEventListener('pointermove', onMove));
-    return () => { io.disconnect(); cards.forEach((c) => c.removeEventListener('pointermove', onMove)); };
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let tiltRaf = 0; let pending: { el: HTMLElement; x: number; y: number } | null = null;
+    const rects = new WeakMap<HTMLElement, DOMRect>();
+    const onEnter = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; rects.set(el, el.getBoundingClientRect()); };
+    const onMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = rects.get(el); if (!r) return;
+      pending = { el, x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(() => { tiltRaf = 0; if (!pending) return; const { el, x, y } = pending;
+        el.style.setProperty('--px', `${x * 100}%`); el.style.setProperty('--py', `${y * 100}%`);
+        el.style.setProperty('--ry', `${(x - .5) * 5}deg`); el.style.setProperty('--rx', `${(.5 - y) * 5}deg`); }); };
+    const onLeave = (e: PointerEvent) => { rects.delete(e.currentTarget as HTMLElement); };
+    if (fine) cards.forEach((c) => { c.addEventListener('pointerenter', onEnter, { passive: true }); c.addEventListener('pointermove', onMove, { passive: true }); c.addEventListener('pointerleave', onLeave, { passive: true }); });
+    return () => { io.disconnect(); cancelAnimationFrame(tiltRaf); if (fine) cards.forEach((c) => { c.removeEventListener('pointerenter', onEnter); c.removeEventListener('pointermove', onMove); c.removeEventListener('pointerleave', onLeave); }); };
   }, [currentPath, notFound]);
 
   useEffect(() => {

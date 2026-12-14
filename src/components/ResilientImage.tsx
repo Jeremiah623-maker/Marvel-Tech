@@ -23,16 +23,22 @@ export function ResilientImage({ src, alt, className = '', priority = false }: R
     );
   }
 
+  const isUnsplash = src.includes('images.unsplash.com');
+  const srcSet = isUnsplash
+    ? [480, 768, 1080, 1440].map((w) => `${src.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ')
+    : undefined;
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={isUnsplash ? '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 720px' : undefined}
       alt={alt}
       width={1376}
       height={768}
       referrerPolicy="no-referrer"
       fetchPriority={priority ? 'high' : 'auto'}
       loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

@@ -22,9 +22,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; setScrolled((prev) => { const next = window.scrollY > 20; return prev === next ? prev : next; }); }); };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   const handleLinkClick = (hash: string) => {
@@ -45,8 +47,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
         scrolled || currentPath !== '/'
-          ? 'bg-[#0B0B0B]/92 backdrop-blur-md border-b border-[#F5F1E8]/[0.08]'
-          : 'bg-[#0B0B0B]/80 backdrop-blur-sm border-b border-[#F5F1E8]/[0.04]'
+          ? 'bg-[#0B0B0B]/95 lg:backdrop-blur-md border-b border-[#F5F1E8]/[0.08]'
+          : 'bg-[#0B0B0B]/90 lg:backdrop-blur-sm border-b border-[#F5F1E8]/[0.04]'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 lg:px-10 lg:py-5">
