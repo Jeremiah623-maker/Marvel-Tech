@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDown, Clapperboard, Globe2, TrendingUp } from 'lucide-react';
 import { useRef } from 'react';
 import type { RoutePath } from '../data/marvelTechData';
+import { Hero3DCanvas } from './Hero3DCanvas';
 
 interface HeroSectionProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
@@ -49,13 +50,14 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       <div aria-hidden="true" className="hero-grid hero-depth pointer-events-none absolute inset-0 [--depth:8px]" />
       <div aria-hidden="true" className="hero-ring pointer-events-none absolute -right-40 top-24 hidden h-[560px] w-[560px] lg:block" />
       <div aria-hidden="true" className="hero-ring pointer-events-none absolute -right-16 top-48 hidden h-[380px] w-[380px] opacity-60 lg:block" />
+      <Hero3DCanvas />
       {/* Fine gold frame inset */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-4 border border-[#C6A15B]/[0.18] sm:inset-6 lg:inset-8"
       />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10 lg:pb-20 lg:pt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10 lg:pb-20 lg:pt-24">
         <div className="hero-rise hero-copy max-w-4xl">
           <div className="flex items-center gap-4">
             <span aria-hidden="true" className="h-px w-12 bg-[#C6A15B]" />
