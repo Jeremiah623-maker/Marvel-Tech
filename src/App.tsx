@@ -126,6 +126,18 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   }, [currentPath]);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>('main section:not(#home), .premium-card'));
+    els.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => io.observe(el));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.premium-card'));
+    const onMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; el.style.setProperty('--px', `${x*100}%`); el.style.setProperty('--py', `${y*100}%`); el.style.setProperty('--ry', `${(x-.5)*7}deg`); el.style.setProperty('--rx', `${(.5-y)*7}deg`); };
+    cards.forEach((c) => c.addEventListener('pointermove', onMove));
+    return () => { io.disconnect(); cards.forEach((c) => c.removeEventListener('pointermove', onMove)); };
+  }, [currentPath, notFound]);
+
+  useEffect(() => {
     if (!notFound) {
       updateDocumentSeo(currentPath);
     }

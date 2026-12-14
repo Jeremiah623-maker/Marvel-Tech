@@ -44,7 +44,7 @@ export function TrustAndProcessSection() {
 
           <div className="mt-16 grid grid-cols-1 gap-px border border-[#F5F1E8]/10 bg-[#F5F1E8]/10 sm:grid-cols-2">
             {COMMITMENTS.map((item) => (
-              <div key={item.title} className="bg-[#171717] p-8 lg:p-10">
+              <div key={item.title} className="premium-card bg-[#171717] p-8 lg:p-10">
                 <div className="h-px w-10 bg-[#C6A15B]/70" aria-hidden="true" />
                 <h3 className="mt-6 font-serif text-2xl font-medium text-[#F5F1E8]">
                   {item.title}

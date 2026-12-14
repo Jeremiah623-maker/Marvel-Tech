@@ -77,7 +77,7 @@ export function NichePage({ path, onNavigate, onSelectServiceForInquiry }: Niche
             {page.problems.map((problem) => (
               <article
                 key={problem.title}
-                className="border border-[#F5F1E8]/10 bg-[#111111] p-8"
+                className="premium-card border border-[#F5F1E8]/10 bg-[#111111] p-8"
               >
                 <h3 className="font-serif text-xl font-medium text-[#F5F1E8]">{problem.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-[#A7A198]">{problem.detail}</p>
@@ -222,7 +222,7 @@ export function NicheSection({
                 e.preventDefault();
                 onNavigate(card.path);
               }}
-              className="group border border-[#F5F1E8]/10 bg-[#111111] p-8 transition-colors hover:border-[#C6A15B]/50"
+              className="premium-card group border border-[#F5F1E8]/10 bg-[#111111] p-8 transition-colors hover:border-[#C6A15B]/50"
             >
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B]">{card.kicker}</p>
               <h3 className="mt-4 font-serif text-2xl font-medium text-[#F5F1E8]">{card.title}</h3>

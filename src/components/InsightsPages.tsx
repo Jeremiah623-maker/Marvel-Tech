@@ -74,7 +74,7 @@ function ArticleCard({
   onNavigate: PageProps['onNavigate'];
 }) {
   return (
-    <article className="group border border-[#F5F1E8]/10 bg-[#111111] p-8 flex flex-col hover:border-[#C6A15B]/50 transition-colors">
+    <article className="premium-card group border border-[#F5F1E8]/10 bg-[#111111] p-8 flex flex-col hover:border-[#C6A15B]/50 transition-colors">
       <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A15B]">{article.kicker}</p>
       <h2 className="mt-4 text-2xl font-light leading-snug text-[#F5F1E8]">
         <a

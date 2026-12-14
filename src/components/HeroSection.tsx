@@ -1,4 +1,5 @@
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Clapperboard, Globe2, TrendingUp } from 'lucide-react';
+import { useRef } from 'react';
 import type { RoutePath } from '../data/marvelTechData';
 
 interface HeroSectionProps {
@@ -6,10 +7,17 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
+  const ref = useRef<HTMLElement>(null);
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = ref.current; if (!el || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', String(((e.clientX-r.left)/r.width-.5)*2));
+    el.style.setProperty('--my', String(((e.clientY-r.top)/r.height-.5)*2));
+  };
   return (
-    <section
+    <section ref={ref} onPointerMove={onPointerMove}
       id="home"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0B0B0B] border-b border-[#F5F1E8]/[0.08]"
+      className="hero-3d relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0B0B0B] border-b border-[#F5F1E8]/[0.08]"
     >
       {/* Full-bleed luxury hero image */}
       <img
@@ -22,7 +30,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         loading="eager"
         decoding="sync"
         referrerPolicy="no-referrer"
-        className="hero-zoom absolute inset-0 h-full w-full object-cover"
+        className="hero-zoom hero-depth absolute inset-0 h-[112%] w-full object-cover [--depth:-14px]"
       />
       {/* Cinematic overlays for legibility and depth */}
       <div
@@ -37,6 +45,10 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-1/3 h-[560px] w-[720px] rounded-full bg-radial from-[#C6A15B]/[0.14] via-[#C6A15B]/[0.04] to-transparent blur-3xl"
       />
+      <div aria-hidden="true" className="hero-mesh pointer-events-none absolute -inset-[12%]" />
+      <div aria-hidden="true" className="hero-grid hero-depth pointer-events-none absolute inset-0 [--depth:8px]" />
+      <div aria-hidden="true" className="hero-ring pointer-events-none absolute -right-40 top-24 hidden h-[560px] w-[560px] lg:block" />
+      <div aria-hidden="true" className="hero-ring pointer-events-none absolute -right-16 top-48 hidden h-[380px] w-[380px] opacity-60 lg:block" />
       {/* Fine gold frame inset */}
       <div
         aria-hidden="true"
@@ -54,7 +66,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
           <h1 className="mt-8 font-serif text-[clamp(3.4rem,9vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
             Digital Excellence,
-            <span className="block italic text-[#D8BC83]">Crafted for Growth.</span>
+            <span className="gold-shine block italic">Crafted for Growth.</span>
           </h1>
 
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#E8E2D4] sm:text-xl">
@@ -94,6 +106,17 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
       </div>
 
+      <div aria-hidden="true" className="pointer-events-none absolute right-[7%] top-[30%] z-10 hidden xl:block">
+        <div className="glass-card hero-depth floaty w-60 p-5 [--depth:26px]">
+          <Globe2 className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">Websites & Shopify</p><p className="mt-2 text-sm text-[#E8E2D4]">Premium builds that turn visibility into enquiries.</p>
+        </div>
+        <div className="glass-card hero-depth floaty-slow ml-24 mt-6 w-60 p-5 [--depth:38px]">
+          <TrendingUp className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">SEO & Growth</p><p className="mt-2 text-sm text-[#E8E2D4]">Be found where your customers are searching.</p>
+        </div>
+        <div className="glass-card hero-depth floaty ml-6 mt-6 w-60 p-5 [--depth:20px]">
+          <Clapperboard className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">AI Video Ads</p><p className="mt-2 text-sm text-[#E8E2D4]">Creative content built to stop the scroll.</p>
+        </div>
+      </div>
       {/* Scroll indicator */}
       <a
         href="/#work"

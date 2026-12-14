@@ -179,7 +179,7 @@ function TierCard({
 }) {
   return (
     <article
-      className={`relative flex flex-col border p-8 transition-colors ${
+      className={`premium-card relative flex flex-col border p-8 transition-colors ${
         tier.featured
           ? 'border-[#C6A15B]/70 bg-[#14110B]'
           : 'border-[#F5F1E8]/10 bg-[#111111] hover:border-[#C6A15B]/40'

@@ -27,7 +27,7 @@ function StarRow({ rating }: { rating?: number }) {
 
 function ReviewCard({ review }: { review: ClientReview }) {
   return (
-    <figure className="flex flex-col bg-[#171717] p-8 lg:p-10">
+    <figure className="premium-card flex flex-col bg-[#171717] p-8 lg:p-10">
       {review.rating ? <StarRow rating={review.rating} /> : null}
       <blockquote className="mt-6 flex-1">
         <p className="text-base leading-relaxed text-[#F5F1E8]">“{review.quote}”</p>
