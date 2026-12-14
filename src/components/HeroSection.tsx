@@ -36,7 +36,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       {/* Cinematic overlays for legibility and depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/92 via-[#0B0B0B]/68 to-[#0B0B0B]/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/88 via-[#0B0B0B]/52 to-[#0B0B0B]/10"
       />
       <div
         aria-hidden="true"
@@ -67,8 +67,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </div>
 
           <h1 className="hero-title mt-8 font-serif text-[clamp(3.4rem,9vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
-            Digital Excellence,
-            <span className="gold-shine block italic">Crafted for Growth.</span>
+            <span className="line-mask"><span className="line-reveal">Digital Excellence,</span></span>
+            <span className="line-mask"><span className="line-reveal gold-shine italic">Crafted for Growth.</span></span>
           </h1>
 
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#E8E2D4] sm:text-xl">
@@ -84,7 +84,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 e.preventDefault();
                 onNavigate('/', '#contact');
               }}
-              className="inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-9 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0B0B] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
+              className="magnetic cta-glow inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-9 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0B0B] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
             >
               Request Your Free Breakdown
             </a>
@@ -95,7 +95,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 e.preventDefault();
                 onNavigate('/', '#services');
               }}
-              className="group inline-flex min-h-[54px] items-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/35 px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#F5F1E8] backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
+              className="magnetic group inline-flex min-h-[54px] items-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/35 px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#F5F1E8] backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
             >
               <span>Explore Services</span>
               <ArrowRight
@@ -103,6 +103,11 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 aria-hidden="true"
               />
             </a>
+          </div>
+          <div className="hero-stats mt-14 flex flex-wrap gap-x-10 gap-y-5 border-t border-[#C6A15B]/25 pt-7">
+            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="5">5</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Core services</p></div>
+            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="2">2</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Markets — UK &amp; US</p></div>
+            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="1">1</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Digital partner</p></div>
           </div>
         </div>
 

@@ -107,6 +107,32 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     [handleNavigate]
   );
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const glow = document.querySelector<HTMLElement>('.cursor-glow');
+    const bar = document.querySelector<HTMLElement>('.scroll-progress');
+    let raf = 0;
+    const onMove = (e: PointerEvent) => { if (glow && e.pointerType === 'mouse') glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`; };
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; }); };
+    addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const magnets = Array.from(document.querySelectorAll<HTMLElement>('.magnetic'));
+    const mMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.28}px)`; };
+    const mLeave = (e: PointerEvent) => { (e.currentTarget as HTMLElement).style.transform = ''; };
+    magnets.forEach(m => { m.addEventListener('pointermove', mMove); m.addEventListener('pointerleave', mLeave); });
+    const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
+    const cio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cio.unobserve(en.target);
+      const el = en.target as HTMLElement, end = Number(el.dataset.count || 0), t0 = performance.now();
+      const tick = (t: number) => { const k = Math.min(1, (t-t0)/1100); el.textContent = String(Math.round(end * (1-Math.pow(1-k,3)))); if (k<1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); }), { threshold: .6 });
+    counters.forEach(c => cio.observe(c));
+    return () => { removeEventListener('pointermove', onMove); removeEventListener('scroll', onScroll); cio.disconnect();
+      magnets.forEach(m => { m.removeEventListener('pointermove', mMove); m.removeEventListener('pointerleave', mLeave); }); };
+  }, [currentPath, notFound]);
+
   const isFirstPageView = useRef(true);
   useEffect(() => {
     // GA4 sends the initial page_view via gtag config in index.html;
@@ -132,7 +158,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     els.forEach((el) => io.observe(el));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.premium-card'));
-    const onMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; el.style.setProperty('--px', `${x*100}%`); el.style.setProperty('--py', `${y*100}%`); el.style.setProperty('--ry', `${(x-.5)*7}deg`); el.style.setProperty('--rx', `${(.5-y)*7}deg`); };
+    const onMove = (e: PointerEvent) => { const el = e.currentTarget as HTMLElement; const r = el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; el.style.setProperty('--px', `${x*100}%`); el.style.setProperty('--py', `${y*100}%`); el.style.setProperty('--ry', `${(x-.5)*13}deg`); el.style.setProperty('--rx', `${(.5-y)*13}deg`); };
     cards.forEach((c) => c.addEventListener('pointermove', onMove));
     return () => { io.disconnect(); cards.forEach((c) => c.removeEventListener('pointermove', onMove)); };
   }, [currentPath, notFound]);
@@ -174,6 +200,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
   return (
     <div className="min-h-screen bg-[#0B0B0B] text-[#F5F1E8] flex flex-col">
+      <div aria-hidden="true" className="scroll-progress" />
+      <div aria-hidden="true" className="cursor-glow" />
       <Navbar currentPath={currentPath} onNavigate={handleNavigate} />
 
       <div className="flex-1">
