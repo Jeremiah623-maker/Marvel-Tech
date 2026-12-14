@@ -73,7 +73,7 @@ export function NichePage({ path, onNavigate, onSelectServiceForInquiry }: Niche
           <h2 className="mt-4 font-serif text-3xl font-medium text-[#F5F1E8] sm:text-4xl">
             Why good businesses stay invisible
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
             {page.problems.map((problem) => (
               <article
                 key={problem.title}
@@ -91,7 +91,7 @@ export function NichePage({ path, onNavigate, onSelectServiceForInquiry }: Niche
           <h2 className="mt-4 font-serif text-3xl font-medium text-[#F5F1E8] sm:text-4xl">
             What we build for you
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
             {page.solutions.map((solution) => (
               <article
                 key={solution.title}
@@ -213,7 +213,7 @@ export function NicheSection({
         <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#F5F1E8] sm:text-5xl">
           Built for the businesses we know best.
         </h2>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
           {NICHE_CARDS.map((card) => (
             <a
               key={card.path}

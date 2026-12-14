@@ -49,7 +49,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           : 'bg-[#0B0B0B]/80 backdrop-blur-sm border-b border-[#F5F1E8]/[0.04]'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4 lg:px-10 lg:py-5">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="/"
@@ -80,7 +80,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </a>
 
         {/* Zone 2: Minimalist Single-Line Navigation */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7 xl:gap-9">
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
@@ -114,7 +114,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex md:hidden items-center justify-center border border-[#F5F1E8]/15 bg-[#171717] p-2.5 text-[#F5F1E8] hover:border-[#C6A15B] transition-colors min-h-[44px] min-w-[44px]"
+            className="inline-flex lg:hidden items-center justify-center border border-[#F5F1E8]/15 bg-[#171717] p-2.5 text-[#F5F1E8] hover:border-[#C6A15B] transition-colors min-h-[44px] min-w-[44px]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -123,7 +123,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
       {/* Minimal Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#F5F1E8]/[0.08] bg-[#171717]">
+        <div className="lg:hidden border-t border-[#F5F1E8]/[0.08] bg-[#171717]">
           <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col px-6 py-5 gap-1">
             {NAV_LINKS.map((item) => (
               <a

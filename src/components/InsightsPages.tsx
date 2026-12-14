@@ -121,7 +121,7 @@ export function InsightsIndexPage({ onNavigate }: PageProps) {
         invented statistics, no ranking guarantees, just what we see reviewing construction
         websites and what fixes it.
       </p>
-      <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-14 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {INSIGHT_ARTICLES.map((article) => (
           <ArticleCard key={article.slug} article={article} onNavigate={onNavigate} />
         ))}

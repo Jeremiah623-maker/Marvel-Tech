@@ -55,8 +55,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         className="pointer-events-none absolute inset-4 border border-[#C6A15B]/[0.18] sm:inset-6 lg:inset-8"
       />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10">
-        <div className="hero-rise max-w-4xl">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10 lg:pb-20 lg:pt-24">
+        <div className="hero-rise hero-copy max-w-4xl">
           <div className="flex items-center gap-4">
             <span aria-hidden="true" className="h-px w-12 bg-[#C6A15B]" />
             <p className="text-[11px] uppercase tracking-[0.32em] font-semibold text-[#D8BC83]">
@@ -64,7 +64,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             </p>
           </div>
 
-          <h1 className="mt-8 font-serif text-[clamp(3.4rem,9vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
+          <h1 className="hero-title mt-8 font-serif text-[clamp(3.4rem,9vw,7.5rem)] font-medium leading-[0.98] tracking-tight text-[#F5F1E8]">
             Digital Excellence,
             <span className="gold-shine block italic">Crafted for Growth.</span>
           </h1>
@@ -106,7 +106,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none absolute right-[7%] top-[30%] z-10 hidden xl:block">
+      <div aria-hidden="true" className="hero-cards pointer-events-none absolute right-[7%] top-[30%] z-10 hidden xl:block">
         <div className="glass-card hero-depth floaty w-60 p-5 [--depth:26px]">
           <Globe2 className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">Websites & Shopify</p><p className="mt-2 text-sm text-[#E8E2D4]">Premium builds that turn visibility into enquiries.</p>
         </div>

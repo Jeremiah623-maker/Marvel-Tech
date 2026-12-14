@@ -260,7 +260,7 @@ export function PricingPage({ onNavigate, onSelectServiceForInquiry }: PricingPa
             {group.title}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A7A198]">{group.intro}</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {group.tiers.map((tier) => (
               <TierCard
                 key={tier.name}
