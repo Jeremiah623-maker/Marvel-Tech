@@ -36,7 +36,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       {/* Cinematic overlays for legibility and depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/88 via-[#0B0B0B]/52 to-[#0B0B0B]/10"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/92 via-[#0B0B0B]/68 to-[#0B0B0B]/28"
       />
       <div
         aria-hidden="true"
@@ -84,7 +84,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 e.preventDefault();
                 onNavigate('/', '#contact');
               }}
-              className="magnetic cta-glow inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-9 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0B0B] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
+              className="inline-flex min-h-[54px] items-center justify-center bg-[#C6A15B] px-9 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#0B0B0B] shadow-[0_18px_50px_-12px_rgba(198,161,91,0.55)] transition-colors duration-200 hover:bg-[#D8BC83] whitespace-nowrap"
             >
               Request Your Free Breakdown
             </a>
@@ -95,7 +95,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 e.preventDefault();
                 onNavigate('/', '#services');
               }}
-              className="magnetic group inline-flex min-h-[54px] items-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/35 px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#F5F1E8] backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
+              className="group inline-flex min-h-[54px] items-center gap-3 border border-[#F5F1E8]/35 bg-[#0B0B0B]/35 px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-[#F5F1E8] backdrop-blur-sm transition-colors duration-200 hover:border-[#C6A15B] hover:text-[#D8BC83] whitespace-nowrap"
             >
               <span>Explore Services</span>
               <ArrowRight
@@ -114,13 +114,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       </div>
 
       <div aria-hidden="true" className="hero-cards pointer-events-none absolute right-[7%] top-[30%] z-10 hidden xl:block">
-        <div className="glass-card hero-depth floaty w-60 p-5 [--depth:26px]">
+        <div className="glass-card hero-depth floaty w-60 p-5 [--depth:10px]">
           <Globe2 className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">Websites & Shopify</p><p className="mt-2 text-sm text-[#E8E2D4]">Premium builds that turn visibility into enquiries.</p>
         </div>
-        <div className="glass-card hero-depth floaty-slow ml-24 mt-6 w-60 p-5 [--depth:38px]">
+        <div className="glass-card hero-depth floaty-slow ml-24 mt-6 w-60 p-5 [--depth:14px]">
           <TrendingUp className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">SEO & Growth</p><p className="mt-2 text-sm text-[#E8E2D4]">Be found where your customers are searching.</p>
         </div>
-        <div className="glass-card hero-depth floaty ml-6 mt-6 w-60 p-5 [--depth:20px]">
+        <div className="glass-card hero-depth floaty ml-6 mt-6 w-60 p-5 [--depth:8px]">
           <Clapperboard className="h-5 w-5 text-[#C6A15B]" /><p className="mt-3 text-[11px] uppercase tracking-[0.24em] text-[#D8BC83]">AI Video Ads</p><p className="mt-2 text-sm text-[#E8E2D4]">Creative content built to stop the scroll.</p>
         </div>
       </div>
