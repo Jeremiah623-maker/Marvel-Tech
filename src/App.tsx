@@ -22,6 +22,7 @@ import { NichePage, NicheSection } from './components/NichePage';
 import { NICHE_PAGES } from './data/nichePagesData';
 import { INSIGHT_BY_PATH } from './data/insightsData';
 import { ROUTE_META, SERVICE_PAGES, type RoutePath } from './data/marvelTechData';
+import { trackEvent, trackLeadClick } from './analytics';
 
 function normalizePath(pathname: string): RoutePath | null {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
@@ -106,6 +107,19 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     },
     [handleNavigate]
   );
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a');
+      if (a?.href) trackLeadClick(a.href, (a.textContent || '').trim().slice(0, 80));
+    };
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  }, []);
+
+  useEffect(() => {
+    if (notFound) trackEvent('page_not_found', { requested_path: window.location.pathname, referrer: document.referrer || undefined });
+  }, [notFound]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { Check, AlertTriangle } from 'lucide-react';
 import type { RoutePath } from '../data/marvelTechData';
+import { trackEvent } from '../analytics';
 
 interface ContactSectionProps {
   preselectedService: string;
@@ -97,12 +98,7 @@ export function FinalCtaAndContactSection({ preselectedService, onNavigate }: Co
         referenceId: data.referenceId,
         message: data.message || 'Your inquiry has been received. Expect a personal reply within one business day.',
       });
-      if (typeof window !== 'undefined' && typeof (window as { gtag?: unknown }).gtag === 'function') {
-        (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'generate_lead', {
-          service,
-          reference_id: data.referenceId,
-        });
-      }
+      trackEvent('generate_lead', { service, budget, reference_id: data.referenceId, lead_channel: 'contact_form' });
       setFullName('');
       setEmail('');
       setBusinessName('');
@@ -179,6 +175,11 @@ export function FinalCtaAndContactSection({ preselectedService, onNavigate }: Co
                   >
                     +44 7853 788307
                   </a>
+                </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#A7A198]">WhatsApp</p>
+                  <a href="https://wa.me/447853788307" target="_blank" rel="noopener noreferrer" className="inline-block text-[#F5F1E8] hover:text-[#C6A15B] transition-colors">Message on WhatsApp</a>
                 </div>
 
                 <div className="space-y-1.5">
@@ -544,6 +545,7 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                   +44 7853 788307
                 </a>
               </li>
+              <li><a href="https://wa.me/447853788307" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5F1E8] transition-colors">WhatsApp</a></li>
               <li>
                 <a
                   href="https://www.linkedin.com/in/jeremiah-akindokun-642169389/"

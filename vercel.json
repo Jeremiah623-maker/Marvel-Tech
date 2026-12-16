@@ -37,5 +37,57 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/seo",
+      "destination": "/services/seo-organic-growth",
+      "permanent": true
+    },
+    {
+      "source": "/shopify",
+      "destination": "/services/shopify-store-development",
+      "permanent": true
+    },
+    {
+      "source": "/ai-video",
+      "destination": "/services/ai-video-ads-reels",
+      "permanent": true
+    }
   ]
 }
