@@ -18,6 +18,7 @@ import { FaqSection, GENERAL_FAQS } from './components/FaqSection';
 import { NotFoundPage } from './components/NotFoundPage';
 import { InsightsIndexPage, InsightArticlePage } from './components/InsightsPages';
 import { PricingPage } from './components/PricingPage';
+import { JeremiahMarvelPage } from './components/JeremiahMarvelPage';
 import { NichePage, NicheSection } from './components/NichePage';
 import { NICHE_PAGES } from './data/nichePagesData';
 import { INSIGHT_BY_PATH } from './data/insightsData';
@@ -201,6 +202,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const isServicePage = currentPath in SERVICE_PAGES;
   const insightArticle = INSIGHT_BY_PATH[currentPath];
   const isPricingPage = currentPath === '/pricing';
+  const isJeremiahMarvelPage = currentPath === '/jeremiah-marvel';
   const isNichePage = currentPath in NICHE_PAGES;
   const isInsightsIndex = currentPath === '/insights';
   const isPrivacyPage = currentPath === '/privacy-policy';
@@ -230,6 +232,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             onNavigate={handleNavigate}
             onSelectServiceForInquiry={handleSelectServiceForInquiry}
           />
+        ) : isJeremiahMarvelPage ? (
+          <JeremiahMarvelPage onNavigate={handleNavigate} />
         ) : isInsightsIndex ? (
           <InsightsIndexPage onNavigate={handleNavigate} />
         ) : insightArticle ? (

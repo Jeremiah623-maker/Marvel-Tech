@@ -179,7 +179,12 @@ export function InsightArticlePage({
     description: article.description,
     datePublished: article.datePublished,
     dateModified: article.datePublished,
-    author: { '@type': 'Person', name: 'Jeremiah Marvel' },
+    author: {
+      '@type': 'Person',
+      '@id': `${SITE}/jeremiah-marvel#person`,
+      name: 'Jeremiah Marvel',
+      url: `${SITE}/jeremiah-marvel`,
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Marvel Tech',
@@ -217,7 +222,17 @@ export function InsightArticlePage({
         {article.title}
       </h1>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-[#A7A198]">
-        Jeremiah Marvel · Marvel Tech · {dateLabel} · {article.readMins} min read
+        <a
+          href="/jeremiah-marvel"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/jeremiah-marvel');
+          }}
+          className="hover:text-[#D8BC83] transition-colors"
+        >
+          Jeremiah Marvel
+        </a>{' '}
+        · Marvel Tech · {dateLabel} · {article.readMins} min read
       </p>
       <div className="mt-10 border-t border-[#C6A15B]/30 pt-4">
         {article.blocks.map((block, i) => renderBlock(block, i, onNavigate))}

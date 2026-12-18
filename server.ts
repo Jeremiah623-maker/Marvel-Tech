@@ -237,6 +237,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     '/services/ai-video-ads-reels',
     '/services/website-speed-optimization',
     '/pricing',
+    '/jeremiah-marvel',
     '/seo-for-construction-companies',
     '/seo-for-authors-and-coaches',
     '/ai-video-ads-for-shopify-stores',
@@ -244,6 +245,9 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     '/insights/why-builders-dont-show-up-on-google',
     '/insights/google-business-profile-for-builders-checklist',
     '/insights/how-much-does-seo-cost-small-construction-business',
+    '/insights/why-authors-books-dont-show-up-on-google',
+    '/insights/seo-for-life-coaches-get-found-in-your-city',
+    '/insights/ai-video-ads-for-shopify-stores-product-videos-that-sell',
     '/privacy-policy',
     '/terms-of-service',
   ];
@@ -254,7 +258,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     <loc>${baseUrl}${route}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : (route.startsWith('/services/') || route.startsWith('/seo-for-') || route.startsWith('/ai-video-ads-')) ? '0.9' : route.startsWith('/insights') ? '0.7' : '0.4'}</priority>
+    <priority>${route === '/' ? '1.0' : (route.startsWith('/services/') || route.startsWith('/seo-for-') || route.startsWith('/ai-video-ads-')) ? '0.9' : route === '/jeremiah-marvel' ? '0.8' : route.startsWith('/insights') ? '0.7' : '0.4'}</priority>
   </url>`
     )
     .join('\n');

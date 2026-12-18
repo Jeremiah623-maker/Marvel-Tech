@@ -21,6 +21,7 @@ export default function handler(req, res) {
     '/services/ai-video-ads-reels',
     '/services/website-speed-optimization',
     '/pricing',
+    '/jeremiah-marvel',
     '/seo-for-construction-companies',
     '/seo-for-authors-and-coaches',
     '/ai-video-ads-for-shopify-stores',
@@ -41,7 +42,7 @@ export default function handler(req, res) {
     <loc>${baseUrl}${route}</loc>
     <lastmod>${lastMod}</lastmod>
     <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : (route.startsWith('/services/') || route.startsWith('/seo-for-') || route.startsWith('/ai-video-ads-')) ? '0.9' : route.startsWith('/insights') ? '0.7' : '0.4'}</priority>
+    <priority>${route === '/' ? '1.0' : (route.startsWith('/services/') || route.startsWith('/seo-for-') || route.startsWith('/ai-video-ads-')) ? '0.9' : route === '/jeremiah-marvel' ? '0.8' : route.startsWith('/insights') ? '0.7' : '0.4'}</priority>
   </url>`
     )
     .join('\n');

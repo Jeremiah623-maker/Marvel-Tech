@@ -113,6 +113,17 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
               <p className="mt-4 text-base leading-relaxed text-[#A7A198]">
                 We favor clarity over noise—creating purposeful websites, refined Shopify storefronts, and compelling brand content shaped around real business goals.
               </p>
+              <a
+                href="/jeremiah-marvel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/jeremiah-marvel');
+                }}
+                className="mt-7 inline-flex min-h-[40px] items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#C6A15B] transition-colors hover:text-[#D8BC83]"
+              >
+                <span>Meet Jeremiah Marvel</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
