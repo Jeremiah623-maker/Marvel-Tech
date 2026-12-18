@@ -46,6 +46,10 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
             <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#F5F1E8] sm:text-5xl">
               Selected Work.
             </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#A7A198] sm:text-base">
+              Live websites and work samples across hospitality, local services and experience-led
+              brands — each presented with a direct route to explore the finished work.
+            </p>
           </div>
 
           {/* Quiet Typographic Category Filter */}
@@ -103,10 +107,16 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.18em] text-[#A7A198]">
                     {project.category} · {project.classification}
+                    {project.location ? ` · ${project.location}` : ''}
                   </p>
                   <h3 className="mt-2 font-serif text-2xl font-medium text-[#F5F1E8]">
                     {project.title}
                   </h3>
+                  {project.sector && (
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C6A15B]">
+                      {project.sector}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -121,6 +131,37 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
+
+              {project.summary && (
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A7A198]">
+                  {project.summary}
+                </p>
+              )}
+
+              {project.highlights && (
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} highlights`}>
+                  {project.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="border border-[#F5F1E8]/10 bg-[#171717] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#A7A198]"
+                    >
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {project.externalUrl && (
+                <a
+                  href={project.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] underline decoration-[#C6A15B] decoration-1 underline-offset-8 transition-colors hover:text-[#D8BC83]"
+                >
+                  Visit Live Website
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -143,7 +184,13 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A15B]">
                   {selectedProject.category} · {selectedProject.classification}
+                  {selectedProject.location ? ` · ${selectedProject.location}` : ''}
                 </p>
+                {selectedProject.sector && (
+                  <p className="mt-2 text-xs uppercase tracking-[0.14em] text-[#A7A198]">
+                    {selectedProject.sector}
+                  </p>
+                )}
                 <h3
                   id="luxury-case-title"
                   className="mt-3 font-serif text-3xl font-medium text-[#F5F1E8]"
@@ -258,7 +305,19 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F1E8]/10 pt-6">
               <p className="text-xs text-[#A7A198]">{selectedProject.tools.join(' · ')}</p>
-              <button
+              <div className="flex flex-wrap gap-3">
+                {selectedProject.externalUrl && (
+                  <a
+                    href={selectedProject.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border border-[#C6A15B]/60 px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#F5F1E8] hover:border-[#C6A15B] hover:text-[#D8BC83] transition-colors"
+                  >
+                    Visit Live Website
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <button
                 type="button"
                 onClick={() => {
                   const categoryToService: Record<string, string> = {
@@ -273,8 +332,9 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
                 }}
                 className="bg-[#C6A15B] px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#0B0B0B] hover:bg-[#D8BC83] transition-colors"
               >
-                Inquire About Similar Work
-              </button>
+                  Inquire About Similar Work
+                </button>
+              </div>
             </div>
           </div>
         </div>

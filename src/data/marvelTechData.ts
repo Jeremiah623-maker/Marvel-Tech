@@ -378,7 +378,12 @@ export interface PortfolioProject {
   id: string;
   title: string;
   category: 'Web Design' | 'Shopify' | 'SEO' | 'AI Video';
-  classification: 'Concept Showcase' | 'Demonstration Project';
+  classification: 'Live Website' | 'Work Sample' | 'Concept Showcase' | 'Demonstration Project';
+  externalUrl?: string;
+  sector?: string;
+  location?: string;
+  summary?: string;
+  highlights?: string[];
   tools: string[];
   image: string;
   imageAlt: string;
@@ -398,6 +403,116 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'the-laundry-valet-sg',
+    title: 'The Laundry Valet SG',
+    category: 'Web Design',
+    classification: 'Live Website',
+    externalUrl: 'https://www.thelaundryvaletsg.com/',
+    sector: 'Laundry & Dry Cleaning',
+    location: 'Singapore',
+    summary:
+      'A polished service website built around one clear action: schedule a pickup, understand the membership, and trust the care behind every garment.',
+    highlights: ['Pickup booking journey', 'Membership presentation', 'Service-led storytelling'],
+    tools: ['Responsive Web Design', 'Booking Journey', 'Service Architecture'],
+    image: 'https://www.thelaundryvaletsg.com/laundry.webp',
+    imageAlt: 'Professional laundry service presented by The Laundry Valet SG',
+    caseStudy: {
+      overview:
+        'A live Singapore laundry and dry-cleaning website presenting pickup scheduling, garment-care services and a flexible household membership in one clear journey.',
+      challenge:
+        'Busy customers need to understand the service, turnaround and next step quickly, without working through dense operational detail.',
+      approach:
+        'Lead with the pickup promise, then organise reliability, quality, membership value and contact routes into calm, scannable sections.',
+      solution:
+        'A responsive service-led website with prominent scheduling calls to action, clear service categories and a dedicated membership story.',
+      outcome:
+        'A premium live work sample showing how a practical local service can feel effortless, credible and easy to book.',
+    },
+  },
+  {
+    id: 'the-slavic-social',
+    title: 'The Slavic Social',
+    category: 'Web Design',
+    classification: 'Live Website',
+    externalUrl: 'https://www.theslavicsocial.com/',
+    sector: 'Hospitality, Restaurant & Cocktail Bar',
+    location: 'Warsaw, Poland',
+    summary:
+      'An atmospheric hospitality presence for modern Polish dining, signature cocktails, a business club and an experimental Bar Lab.',
+    highlights: ['Editorial hospitality storytelling', 'Four-pillar experience', 'Reservation pathway'],
+    tools: ['Hospitality Web Design', 'Editorial Layout', 'Reservation Journey'],
+    image: 'https://www.theslavicsocial.com/_astro/hero-table.q4cfk3FO_1DUy4x.webp',
+    imageAlt: 'Elegant dining table and interior at The Slavic Social in Warsaw',
+    caseStudy: {
+      overview:
+        'A live Warsaw hospitality website introducing a modern Polish restaurant, signature cocktail bar, business club and Bar Lab as one distinctive destination.',
+      challenge:
+        'Four different experiences need to feel connected without flattening the character of the restaurant, bar or private club.',
+      approach:
+        'Use immersive imagery, restrained editorial pacing and a four-pillar structure so each experience has its own presence within one brand world.',
+      solution:
+        'A premium responsive website with dedicated experience pathways, cultural storytelling and clear reservation contact routes.',
+      outcome:
+        'A live work sample demonstrating high-end hospitality presentation with atmosphere, clarity and a strong sense of place.',
+    },
+  },
+  {
+    id: 'ez-golf-canada',
+    title: 'EZ Golf Canada',
+    category: 'Web Design',
+    classification: 'Live Website',
+    externalUrl: 'https://www.ezgolfcanada.com/',
+    sector: 'Indoor Golf & Simulator Booking',
+    location: 'Toronto & Aurora, Canada',
+    summary:
+      'A booking-led indoor golf website presenting private simulator bays, location choice, seasonal pricing and year-round practice.',
+    highlights: ['Online bay booking', 'Two-location presentation', 'Pricing and early-bird offers'],
+    tools: ['Booking-Led Web Design', 'Location Architecture', 'Offer Presentation'],
+    image:
+      'https://static.wixstatic.com/media/d3436a_6d1a13f38d4b4a3dac7bc4dabd777e8b~mv2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d3436a_6d1a13f38d4b4a3dac7bc4dabd777e8b~mv2.jpg',
+    imageAlt: 'Premium indoor golf simulator bay at EZ Golf Canada',
+    caseStudy: {
+      overview:
+        'A live Canadian indoor-golf website for private simulator bays in Toronto and Aurora, with online reservations and seasonal rate presentation.',
+      challenge:
+        'Visitors need to compare locations, understand bay pricing and move confidently into booking without losing the excitement of the experience.',
+      approach:
+        'Put booking and location choice near the front, support them with bay imagery, practical benefits and clear seasonal pricing.',
+      solution:
+        'A responsive booking-led website combining location pathways, simulator features, early-bird offers and direct reservation calls to action.',
+      outcome:
+        'A live work sample showing how an experience-led local business can turn interest into a clear booking journey.',
+    },
+  },
+  {
+    id: 'italian-restaurant-concept',
+    title: 'Italian Restaurant — Hospitality Concept',
+    category: 'Web Design',
+    classification: 'Demonstration Project',
+    externalUrl: 'https://websitedemos.net/italian-restaurant-02/',
+    sector: 'Restaurant Website Concept',
+    location: 'Demonstration',
+    summary:
+      'A warm restaurant concept sample built around Italian specialities, menu presentation, happy-hour promotion and an inviting dining story.',
+    highlights: ['Menu-led presentation', 'Hospitality storytelling', 'Promotional sections'],
+    tools: ['WordPress', 'Restaurant Layout', 'Menu Presentation'],
+    image:
+      'https://websitedemos.net/italian-restaurant-02/wp-content/uploads/sites/283/2019/12/Pizza-slice.jpg',
+    imageAlt: 'Italian pizza presented in the restaurant website concept',
+    caseStudy: {
+      overview:
+        'A supplied restaurant demonstration sample presenting Italian specialities, featured menu items, happy-hour content and customer-focused hospitality sections.',
+      challenge:
+        'Restaurant websites must make the food, atmosphere and offer immediately appetising while keeping the menu easy to explore.',
+      approach:
+        'Use generous food imagery, clear menu pricing and warm editorial sections to create a welcoming dining experience online.',
+      solution:
+        'A WordPress hospitality layout with speciality highlights, featured dishes, promotional content and a classic restaurant narrative.',
+      outcome:
+        'Presented transparently as a demonstration project and work sample, not as a verified client result.',
+    },
+  },
   {
     id: 'valerian-architecture',
     title: 'Valerian & Co. — Architectural Flagship',
