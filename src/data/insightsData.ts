@@ -132,7 +132,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"
@@ -285,7 +285,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"
@@ -403,7 +403,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"
@@ -520,7 +520,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"
@@ -628,7 +628,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"
@@ -724,7 +724,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         "type": "p",
-        "text": "Jeremiah Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
+        "text": "Joseph Marvel Marvel Tech — United Kingdom Digital Excellence, Crafted for Growth"
       }
     ],
     "datePublished": "2026-12-13"

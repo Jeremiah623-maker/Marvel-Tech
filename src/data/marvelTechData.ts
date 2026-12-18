@@ -6,7 +6,7 @@ export type RoutePath =
   | '/services/ai-video-ads-reels'
   | '/services/website-speed-optimization'
   | '/pricing'
-  | '/jeremiah-marvel'
+  | '/joseph-marvel'
   | '/seo-for-construction-companies'
   | '/seo-for-authors-and-coaches'
   | '/ai-video-ads-for-shopify-stores'
@@ -61,10 +61,10 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     description:
       'Honest starting prices for premium websites from £850, SEO from £450/month and AI video ads from £300. No invented results, no guarantees — every engagement starts with a free written breakdown.',
   },
-  '/jeremiah-marvel': {
-    title: 'Jeremiah Marvel — Marvel Tech, United Kingdom',
+  '/joseph-marvel': {
+    title: 'Joseph Marvel — Marvel Tech, United Kingdom',
     description:
-      'Jeremiah Marvel is the person behind Marvel Tech, a premium digital solutions partner in the United Kingdom: website design and development, Shopify ecommerce, SEO and organic growth, AI video ads and website speed optimization. Expert illustrator, sketcher and cartoonist.',
+      'Joseph Marvel is the person behind Marvel Tech, a premium digital solutions partner in the United Kingdom: website design and development, Shopify ecommerce, SEO and organic growth, AI video ads and website speed optimization. Expert illustrator, sketcher and cartoonist.',
   },
   '/seo-for-construction-companies': {
     title: 'SEO for Construction Companies | MARVEL TECH',

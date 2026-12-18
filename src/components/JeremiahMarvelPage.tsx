@@ -4,7 +4,7 @@ import type { RoutePath } from '../data/marvelTechData';
 const SITE = 'https://marvel-tech-uk.vercel.app';
 const LINKEDIN = 'https://www.linkedin.com/in/jeremiah-akindokun-642169389/';
 
-interface JeremiahMarvelPageProps {
+interface JosephMarvelPageProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
 }
 
@@ -41,21 +41,21 @@ const EXPERTISE: { title: string; detail: string; path: RoutePath }[] = [
   },
 ];
 
-export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
+export function JosephMarvelPage({ onNavigate }: JosephMarvelPageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    '@id': `${SITE}/jeremiah-marvel#profile`,
-    url: `${SITE}/jeremiah-marvel`,
-    name: 'Jeremiah Marvel — Marvel Tech, United Kingdom',
+    '@id': `${SITE}/joseph-marvel#profile`,
+    url: `${SITE}/joseph-marvel`,
+    name: 'Joseph Marvel — Marvel Tech, United Kingdom',
     mainEntity: {
       '@type': 'Person',
-      '@id': `${SITE}/jeremiah-marvel#person`,
-      name: 'Jeremiah Marvel',
-      url: `${SITE}/jeremiah-marvel`,
+      '@id': `${SITE}/joseph-marvel#person`,
+      name: 'Joseph Marvel',
+      url: `${SITE}/joseph-marvel`,
       jobTitle: 'Digital Solutions Partner',
       description:
-        'Jeremiah Marvel is the person behind Marvel Tech, a premium digital solutions partner based in the United Kingdom, specialising in website design and development, Shopify ecommerce, SEO and organic growth, AI video ads and website speed optimization. He is also an expert illustrator, sketcher and cartoonist with expertise in Adobe Illustrator and Adobe Photoshop.',
+        'Joseph Marvel is the person behind Marvel Tech, a premium digital solutions partner based in the United Kingdom, specialising in website design and development, Shopify ecommerce, SEO and organic growth, AI video ads and website speed optimization. He is also an expert illustrator, sketcher and cartoonist with expertise in Adobe Illustrator and Adobe Photoshop.',
       address: { '@type': 'PostalAddress', addressCountry: 'GB' },
       worksFor: {
         '@type': 'Organization',
@@ -94,20 +94,20 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C6A15B]">
-                Jeremiah Marvel · Marvel Tech · United Kingdom
+                Joseph Marvel · Marvel Tech · United Kingdom
               </p>
               <h1 className="mt-5 font-serif text-5xl font-medium tracking-tight text-[#F5F1E8] sm:text-6xl">
-                Jeremiah Marvel
+                Joseph Marvel
               </h1>
               <div className="mt-7 h-px w-14 bg-[#C6A15B]/60" aria-hidden="true" />
               <p className="mt-7 max-w-2xl text-base leading-relaxed text-[#CFC9BC] sm:text-lg">
-                Jeremiah Marvel is the person behind Marvel Tech, a premium digital solutions
+                Joseph Marvel is the person behind Marvel Tech, a premium digital solutions
                 partner based in the United Kingdom. Marvel Tech builds, optimizes and creates
                 digital experiences that help businesses move forward — websites, Shopify stores,
                 SEO and organic growth, AI video ads and website speed optimization.
               </p>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A7A198]">
-                Jeremiah is also an expert illustrator, sketcher and cartoonist, with expertise in
+                Joseph is also an expert illustrator, sketcher and cartoonist, with expertise in
                 Adobe Illustrator and Adobe Photoshop — a creative eye that shapes how every
                 Marvel Tech project looks, reads and performs.
               </p>
@@ -129,7 +129,7 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#F5F1E8]/20 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] transition-colors hover:border-[#C6A15B] hover:text-[#D8BC83]"
                 >
-                  Jeremiah Marvel on LinkedIn
+                  Joseph Marvel on LinkedIn
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
@@ -139,7 +139,7 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
               <div
                 className="flex aspect-[4/5] w-full flex-col items-center justify-center border border-[#C6A15B]/30 bg-[#111111] px-8 text-center"
                 role="img"
-                aria-label="Jeremiah Marvel — Marvel Tech monogram"
+                aria-label="Joseph Marvel — Marvel Tech monogram"
               >
                 <svg width="72" height="72" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                   <rect x="2" y="2" width="24" height="24" stroke="#C6A15B" strokeWidth="0.75" />
@@ -150,7 +150,7 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
                     strokeLinecap="square"
                   />
                 </svg>
-                <p className="mt-8 font-serif text-3xl text-[#F5F1E8]">Jeremiah Marvel</p>
+                <p className="mt-8 font-serif text-3xl text-[#F5F1E8]">Joseph Marvel</p>
                 <p className="mt-3 text-[11px] uppercase tracking-[0.28em] text-[#C6A15B]">
                   Marvel Tech — United Kingdom
                 </p>
@@ -166,13 +166,13 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
       <section className="border-b border-[#F5F1E8]/[0.08] bg-[#171717] py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C6A15B]">
-            What Jeremiah Marvel Does
+            What Joseph Marvel Does
           </p>
           <h2 className="mt-4 max-w-2xl font-serif text-4xl font-medium tracking-tight text-[#F5F1E8] sm:text-5xl">
             A digital solutions partner, not just a website designer.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A7A198]">
-            Through Marvel Tech, Jeremiah works with small and medium businesses, startups,
+            Through Marvel Tech, Joseph works with small and medium businesses, startups,
             ecommerce brands, coaches, consultants and service-based businesses that want a
             stronger presence on Google and a website that turns attention into enquiries. Every
             engagement starts with a free, short written breakdown — what is holding the business
@@ -226,7 +226,7 @@ export function JeremiahMarvelPage({ onNavigate }: JeremiahMarvelPageProps) {
               }}
               className="inline-flex items-center gap-2 border border-[#F5F1E8]/20 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] transition-colors hover:border-[#C6A15B] hover:text-[#D8BC83]"
             >
-              Insights by Jeremiah Marvel
+              Insights by Joseph Marvel
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

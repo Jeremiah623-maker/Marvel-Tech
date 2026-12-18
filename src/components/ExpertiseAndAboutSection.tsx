@@ -114,14 +114,14 @@ export function ExpertiseAndAboutSection({ onNavigate }: ExpertiseAndAboutSectio
                 We favor clarity over noise—creating purposeful websites, refined Shopify storefronts, and compelling brand content shaped around real business goals.
               </p>
               <a
-                href="/jeremiah-marvel"
+                href="/joseph-marvel"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/jeremiah-marvel');
+                  onNavigate('/joseph-marvel');
                 }}
                 className="mt-7 inline-flex min-h-[40px] items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#C6A15B] transition-colors hover:text-[#D8BC83]"
               >
-                <span>Meet Jeremiah Marvel</span>
+                <span>Meet Joseph Marvel</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>

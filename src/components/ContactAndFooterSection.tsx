@@ -429,7 +429,7 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                 </li>
               ))}
               {[
-                { label: 'Jeremiah Marvel', path: '/jeremiah-marvel' as RoutePath },
+                { label: 'Joseph Marvel', path: '/joseph-marvel' as RoutePath },
                 { label: 'Pricing', path: '/pricing' as RoutePath },
                 { label: 'Insights', path: '/insights' as RoutePath },
               ].map((link) => (
