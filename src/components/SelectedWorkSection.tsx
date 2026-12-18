@@ -7,17 +7,60 @@ interface SelectedWorkSectionProps {
   onSelectServiceForInquiry: (serviceName: string) => void;
 }
 
-const CATEGORIES = ['All', 'Web Design', 'Shopify', 'SEO', 'AI Video'] as const;
+type PortfolioCategory = PortfolioProject['category'];
+type PortfolioFilter = 'All Work' | PortfolioCategory;
+
+const CATEGORY_DETAILS: Array<{
+  name: PortfolioCategory;
+  eyebrow: string;
+  description: string;
+}> = [
+  {
+    name: 'Website Design',
+    eyebrow: 'Websites & Digital Experiences',
+    description:
+      'Live websites and design samples presented as complete digital experiences — structure, storytelling, booking journeys and premium presentation.',
+  },
+  {
+    name: 'SEO',
+    eyebrow: 'Search Visibility & Organic Growth',
+    description:
+      'Search architecture, technical foundations and content systems designed to help the right customers find the business on Google.',
+  },
+  {
+    name: 'Shopify',
+    eyebrow: 'Ecommerce & Store Design',
+    description:
+      'Storefront direction, collection architecture and purchasing journeys built to make premium products easier to discover and buy.',
+  },
+  {
+    name: 'AI Video',
+    eyebrow: 'Creative Content & Video Ads',
+    description:
+      'Short-form creative concepts and campaign assets designed to stop the scroll while matching the quality of the brand behind them.',
+  },
+  {
+    name: 'Speed & Performance',
+    eyebrow: 'Core Web Vitals & Optimization',
+    description:
+      'Performance audits and optimization frameworks focused on faster loading, responsive interaction and stable, premium browsing.',
+  },
+];
+
+const FILTERS: PortfolioFilter[] = ['All Work', ...CATEGORY_DETAILS.map((category) => category.name)];
 
 export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [activeCategory, setActiveCategory] = useState<PortfolioFilter>('All Work');
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [comparisonView, setComparisonView] = useState<'after' | 'before'>('after');
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((project) => project.category === activeCategory);
+  const visibleCategories =
+    activeCategory === 'All Work'
+      ? CATEGORY_DETAILS
+      : CATEGORY_DETAILS.filter((category) => category.name === activeCategory);
+
+  const projectCountFor = (category: PortfolioCategory) =>
+    PORTFOLIO_PROJECTS.filter((project) => project.category === category).length;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -35,135 +78,175 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
     };
   }, [selectedProject]);
 
-  return (
-    <section id="work" className="bg-[#0B0B0B] border-b border-[#F5F1E8]/[0.08] py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.24em] font-medium text-[#C6A15B]">
-              PORTFOLIO
-            </p>
-            <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#F5F1E8] sm:text-5xl">
-              Selected Work.
-            </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#A7A198] sm:text-base">
-              Live websites and work samples across hospitality, local services and experience-led
-              brands — each presented with a direct route to explore the finished work.
-            </p>
-          </div>
+  const openProject = (project: PortfolioProject) => {
+    setComparisonView('after');
+    setSelectedProject(project);
+  };
 
-          {/* Quiet Typographic Category Filter */}
-          <div
-            role="tablist"
-            aria-label="Filter selected work"
-            className="flex flex-wrap items-center gap-6"
-          >
-            {CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative pb-1.5 text-xs uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 min-h-[36px] ${
-                    isActive
-                      ? 'text-[#F5F1E8] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#C6A15B]'
-                      : 'text-[#A7A198] hover:text-[#F5F1E8]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+  const renderProject = (project: PortfolioProject) => (
+    <article key={project.id} className="group flex flex-col">
+      <button
+        type="button"
+        onClick={() => openProject(project)}
+        className="relative aspect-[16/10] w-full overflow-hidden border border-[#F5F1E8]/10 bg-[#171717] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
+      >
+        <ResilientImage
+          src={project.image}
+          alt={project.imageAlt}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/40 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-20"
+        />
+        <span className="absolute left-4 top-4 border border-[#F5F1E8]/15 bg-[#0B0B0B]/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] backdrop-blur-md">
+          {project.category}
+        </span>
+      </button>
+
+      <div className="mt-5 flex items-baseline justify-between gap-4">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#A7A198]">
+            {project.classification}
+            {project.location ? ` · ${project.location}` : ''}
+          </p>
+          <h4 className="mt-2 font-serif text-2xl font-medium text-[#F5F1E8]">{project.title}</h4>
+          {project.sector && (
+            <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C6A15B]">{project.sector}</p>
+          )}
         </div>
 
-        {/* Spacious Visual Showcase Grid */}
-        <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <article key={project.id} className="group flex flex-col">
-              <button
-                type="button"
-                onClick={() => {
-                  setComparisonView('after');
-                  setSelectedProject(project);
-                }}
-                className="relative aspect-[16/10] w-full overflow-hidden border border-[#F5F1E8]/10 bg-[#171717] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B]"
-              >
-                <ResilientImage
-                  src={project.image}
-                  alt={project.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/40 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500"
-                />
-              </button>
+        <button
+          type="button"
+          onClick={() => openProject(project)}
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap text-xs uppercase tracking-[0.14em] text-[#C6A15B] transition-colors hover:text-[#D8BC83]"
+        >
+          <span>View Project</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
 
-              <div className="mt-5 flex items-baseline justify-between gap-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#A7A198]">
-                    {project.category} · {project.classification}
-                    {project.location ? ` · ${project.location}` : ''}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium text-[#F5F1E8]">
-                    {project.title}
-                  </h3>
-                  {project.sector && (
-                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C6A15B]">
-                      {project.sector}
+      {project.summary && (
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A7A198]">{project.summary}</p>
+      )}
+
+      {project.highlights && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} highlights`}>
+          {project.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="border border-[#F5F1E8]/10 bg-[#171717] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#A7A198]"
+            >
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {project.externalUrl && (
+        <a
+          href={project.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] underline decoration-[#C6A15B] decoration-1 underline-offset-8 transition-colors hover:text-[#D8BC83]"
+        >
+          Visit Live Website
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      )}
+    </article>
+  );
+
+  return (
+    <section id="work" className="border-b border-[#F5F1E8]/[0.08] bg-[#0B0B0B] py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C6A15B]">PORTFOLIO</p>
+          <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#F5F1E8] sm:text-5xl">
+            Selected Work, by Service.
+          </h2>
+          <p className="mt-5 text-sm leading-relaxed text-[#A7A198] sm:text-base">
+            Every project sits under the service it represents. Explore the complete portfolio or
+            filter directly to Website Design, SEO, Shopify, AI Video, or Speed &amp; Performance.
+          </p>
+        </div>
+
+        <div
+          aria-label="Filter selected work by service category"
+          className="mt-12 flex flex-wrap gap-2 border-y border-[#F5F1E8]/10 py-5"
+        >
+          {FILTERS.map((category) => {
+            const isActive = activeCategory === category;
+            const count =
+              category === 'All Work' ? PORTFOLIO_PROJECTS.length : projectCountFor(category);
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`inline-flex min-h-[44px] items-center gap-2.5 border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] ${
+                  isActive
+                    ? 'border-[#C6A15B] bg-[#C6A15B] text-[#0B0B0B]'
+                    : 'border-[#F5F1E8]/15 bg-[#171717] text-[#A7A198] hover:border-[#C6A15B]/60 hover:text-[#F5F1E8]'
+                }`}
+              >
+                <span>{category}</span>
+                <span
+                  className={`border px-1.5 py-0.5 text-[10px] leading-none ${
+                    isActive
+                      ? 'border-[#0B0B0B]/25 text-[#0B0B0B]'
+                      : 'border-[#F5F1E8]/15 text-[#C6A15B]'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-4">
+          {visibleCategories.map((category, categoryIndex) => {
+            const projects = PORTFOLIO_PROJECTS.filter(
+              (project) => project.category === category.name,
+            );
+            const categoryNumber = String(
+              CATEGORY_DETAILS.findIndex((item) => item.name === category.name) + 1,
+            ).padStart(2, '0');
+
+            return (
+              <section
+                key={category.name}
+                aria-labelledby={`portfolio-${category.name.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+                className={`${categoryIndex === 0 ? 'pt-14' : 'mt-24 border-t border-[#F5F1E8]/10 pt-16'}`}
+              >
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:items-end">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C6A15B]">
+                      {categoryNumber} · {category.eyebrow}
                     </p>
-                  )}
+                    <h3
+                      id={`portfolio-${category.name.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+                      className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#F5F1E8] sm:text-4xl"
+                    >
+                      {category.name}
+                    </h3>
+                  </div>
+                  <div>
+                    <p className="text-sm leading-relaxed text-[#A7A198]">{category.description}</p>
+                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5F1E8]/70">
+                      {projects.length} {projects.length === 1 ? 'project' : 'projects'} in this category
+                    </p>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setComparisonView('after');
-                    setSelectedProject(project);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#C6A15B] hover:text-[#D8BC83] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
-                >
-                  <span>View Project</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
-              {project.summary && (
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#A7A198]">
-                  {project.summary}
-                </p>
-              )}
-
-              {project.highlights && (
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} highlights`}>
-                  {project.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="border border-[#F5F1E8]/10 bg-[#171717] px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#A7A198]"
-                    >
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {project.externalUrl && (
-                <a
-                  href={project.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F1E8] underline decoration-[#C6A15B] decoration-1 underline-offset-8 transition-colors hover:text-[#D8BC83]"
-                >
-                  Visit Live Website
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
-            </article>
-          ))}
+                <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
+                  {projects.map(renderProject)}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
 
@@ -321,10 +404,11 @@ export function SelectedWorkSection({ onSelectServiceForInquiry }: SelectedWorkS
                 type="button"
                 onClick={() => {
                   const categoryToService: Record<string, string> = {
-                    'Web Design': 'Website Design & Development',
+                    'Website Design': 'Website Design & Development',
                     Shopify: 'Shopify Store Design & Development',
                     SEO: 'SEO & Organic Growth',
                     'AI Video': 'AI Video Ads & Social Media Reels',
+                    'Speed & Performance': 'Website Speed Optimization',
                   };
                   const target = categoryToService[selectedProject.category] ?? 'Website Design & Development';
                   setSelectedProject(null);

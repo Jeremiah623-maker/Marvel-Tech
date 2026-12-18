@@ -377,7 +377,7 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
 export interface PortfolioProject {
   id: string;
   title: string;
-  category: 'Web Design' | 'Shopify' | 'SEO' | 'AI Video';
+  category: 'Website Design' | 'SEO' | 'Shopify' | 'AI Video' | 'Speed & Performance';
   classification: 'Live Website' | 'Work Sample' | 'Concept Showcase' | 'Demonstration Project';
   externalUrl?: string;
   sector?: string;
@@ -406,7 +406,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'the-laundry-valet-sg',
     title: 'The Laundry Valet SG',
-    category: 'Web Design',
+    category: 'Website Design',
     classification: 'Live Website',
     externalUrl: 'https://www.thelaundryvaletsg.com/',
     sector: 'Laundry & Dry Cleaning',
@@ -433,7 +433,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'the-slavic-social',
     title: 'The Slavic Social',
-    category: 'Web Design',
+    category: 'Website Design',
     classification: 'Live Website',
     externalUrl: 'https://www.theslavicsocial.com/',
     sector: 'Hospitality, Restaurant & Cocktail Bar',
@@ -460,7 +460,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'ez-golf-canada',
     title: 'EZ Golf Canada',
-    category: 'Web Design',
+    category: 'Website Design',
     classification: 'Live Website',
     externalUrl: 'https://www.ezgolfcanada.com/',
     sector: 'Indoor Golf & Simulator Booking',
@@ -488,7 +488,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'italian-restaurant-concept',
     title: 'Italian Restaurant — Hospitality Concept',
-    category: 'Web Design',
+    category: 'Website Design',
     classification: 'Demonstration Project',
     externalUrl: 'https://websitedemos.net/italian-restaurant-02/',
     sector: 'Restaurant Website Concept',
@@ -516,7 +516,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'valerian-architecture',
     title: 'Valerian & Co. — Architectural Flagship',
-    category: 'Web Design',
+    category: 'Website Design',
     classification: 'Concept Showcase',
     tools: ['WordPress', 'Custom CSS', 'Responsive UI/UX', 'Technical SEO'],
     image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=1600&auto=format&fit=crop',
@@ -623,6 +623,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         '9:16 vertical promotional reels calibrated for Instagram Reels, TikTok, and Meta campaigns.',
       outcome:
         'Showcases our ability to craft high-taste creative video assets that match elevated brand positioning. (Concept Showcase.)',
+    },
+  },
+  {
+    id: 'core-web-vitals-performance-blueprint',
+    title: 'Core Web Vitals & Performance Blueprint',
+    category: 'Speed & Performance',
+    classification: 'Demonstration Project',
+    sector: 'Website Speed Optimization',
+    summary:
+      'A transparent demonstration of how Marvel Tech audits loading, responsiveness and visual stability before recommending the fixes that matter most.',
+    highlights: ['Core Web Vitals audit', 'Image & script discipline', 'Mobile-first performance'],
+    tools: ['PageSpeed Insights', 'Lighthouse', 'Core Web Vitals', 'Responsive Image Delivery'],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Performance analytics dashboard on a laptop screen',
+    caseStudy: {
+      overview:
+        'A reference demonstration showing how Marvel Tech reviews website speed, responsiveness and layout stability without relying on invented scores or promises.',
+      challenge:
+        'Premium imagery, animation and third-party scripts can quietly make a beautiful website feel slow, especially on mobile connections.',
+      approach:
+        'Measure first, identify the heaviest assets and blocking work, then prioritise changes by visitor impact rather than chasing a single score.',
+      solution:
+        'Responsive image delivery, disciplined script loading, reduced layout shift and performance-aware animation, verified against real page behaviour.',
+      outcome:
+        'A clear performance framework for faster, calmer browsing. Presented as a demonstration project, not as a verified client result.',
     },
   },
 ];
