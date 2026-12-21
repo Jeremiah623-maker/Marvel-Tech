@@ -563,7 +563,17 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-[#F5F1E8]/10 pt-8 text-xs text-[#A7A198] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 Marvel Tech. All Rights Reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="/joseph-marvel"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/joseph-marvel');
+              }}
+              className="hover:text-[#F5F1E8] transition-colors"
+            >
+              Joseph Marvel
+            </a>
             <a
               href="/privacy-policy"
               onClick={(e) => {
