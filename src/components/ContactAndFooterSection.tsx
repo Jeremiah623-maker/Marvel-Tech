@@ -185,7 +185,7 @@ export function FinalCtaAndContactSection({ preselectedService, onNavigate }: Co
                 <div className="space-y-1.5">
                   <p className="text-[11px] uppercase tracking-[0.18em] text-[#A7A198]">LinkedIn</p>
                   <a
-                    href="https://www.linkedin.com/in/jeremiah-akindokun-642169389/"
+                    href="https://www.linkedin.com/in/joseph-marvel-642169389/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block text-[#F5F1E8] hover:text-[#C6A15B] transition-colors"
@@ -549,7 +549,7 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
               <li><a href="https://wa.me/447853788307" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5F1E8] transition-colors">WhatsApp</a></li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/jeremiah-akindokun-642169389/"
+                  href="https://www.linkedin.com/in/joseph-marvel-642169389/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#F5F1E8] transition-colors"

@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { RoutePath } from '../data/marvelTechData';
 
 const SITE = 'https://marvel-tech-uk.vercel.app';
-const LINKEDIN = 'https://www.linkedin.com/in/jeremiah-akindokun-642169389/';
+const LINKEDIN = 'https://www.linkedin.com/in/joseph-marvel-642169389/';
 
 interface JosephMarvelPageProps {
   onNavigate: (path: RoutePath, hash?: string) => void;
