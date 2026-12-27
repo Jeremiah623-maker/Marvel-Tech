@@ -113,3 +113,21 @@ if (fs.existsSync(imagesDir)) {
     `images total: ${(beforeTotal / 1024 / 1024).toFixed(2)}MB -> ${(afterTotal / 1024 / 1024).toFixed(2)}MB`
   );
 }
+
+// --- Branded share image (generated at build time, no binary committed) ---
+const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#050C1C"/><stop offset="1" stop-color="#14243F"/>
+  </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#C6A15B" stroke-opacity="0.45"/>
+  <circle cx="150" cy="150" r="62" fill="none" stroke="#C6A15B" stroke-width="3"/>
+  <text x="150" y="172" font-family="Georgia, serif" font-size="72" fill="#D8BC83" text-anchor="middle">M</text>
+  <text x="90" y="330" font-family="Georgia, serif" font-size="92" letter-spacing="6" fill="#F5F1E8">MARVEL TECH</text>
+  <rect x="94" y="362" width="520" height="4" fill="#C6A15B"/>
+  <text x="90" y="432" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="#D8BC83">We don&#8217;t pitch first. We show first.</text>
+  <text x="90" y="492" font-family="Arial, sans-serif" font-size="30" fill="#E8E2D4">Websites &#183; Shopify &#183; SEO &amp; Google Visibility &#183; AI Video Ads</text>
+  <text x="90" y="544" font-family="Arial, sans-serif" font-size="28" fill="#AAB6CD">Joseph Marvel &#8212; United Kingdom</text>
+</svg>`;
+await sharp(Buffer.from(ogSvg)).png().toFile(path.join(dist, 'og.png'));
+console.log('generated dist/og.png (1200x630)');
