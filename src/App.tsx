@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServiceMarquee } from './components/ServiceMarquee';
+import { FirstLookSection } from './components/FirstLookSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { ExpertiseAndAboutSection } from './components/ExpertiseAndAboutSection';
 import { TrustAndProcessSection } from './components/TrustAndProcessSection';
@@ -246,6 +247,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <main>
             <HeroSection onNavigate={handleNavigate} />
             <ServiceMarquee />
+            <FirstLookSection onNavigate={handleNavigate} />
             <SelectedWorkSection onSelectServiceForInquiry={handleSelectServiceForInquiry} />
             <ExpertiseAndAboutSection onNavigate={handleNavigate} />
             <TrustAndProcessSection />
@@ -261,6 +263,25 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
       </div>
 
       <LuxuryFooter onNavigate={handleNavigate} />
+
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-[#C6A15B]/40 bg-[#0B0B0B]/95 backdrop-blur lg:hidden">
+        <a
+          href="/#contact"
+          onClick={(e) => { e.preventDefault(); handleNavigate('/', '#contact'); }}
+          className="flex min-h-[52px] items-center justify-center bg-[#C6A15B] px-3 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B0B0B]"
+        >
+          Free Breakdown
+        </a>
+        <a
+          href="https://wa.me/447853788307"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[52px] items-center justify-center px-3 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F1E8]"
+        >
+          WhatsApp
+        </a>
+      </div>
+      <div aria-hidden="true" className="h-[52px] lg:hidden" />
     </div>
   );
 }

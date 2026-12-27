@@ -80,6 +80,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             ecommerce solutions, strategic SEO, and creative technology — built to turn
             visibility into enquiries.
           </p>
+          <p className="mt-5 text-sm font-semibold uppercase tracking-[0.22em] text-[#D8BC83]">
+            Marvel First-Look — We don’t pitch first. We show first.
+          </p>
 
           <div className="mt-10 flex flex-col items-stretch gap-4 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
             <a
@@ -108,10 +111,10 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               />
             </a>
           </div>
-          <div className="hero-stats mt-10 grid grid-cols-3 gap-x-4 gap-y-5 sm:mt-14 sm:flex sm:flex-wrap sm:gap-x-10 gap-y-5 border-t border-[#C6A15B]/25 pt-7">
-            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="5">5</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Core services</p></div>
-            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="2">2</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Markets — UK &amp; US</p></div>
-            <div><p className="font-serif text-4xl text-[#F5F1E8]"><span data-count="1">1</span></p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Digital partner</p></div>
+          <div className="hero-stats mt-10 grid grid-cols-1 gap-x-4 gap-y-5 sm:mt-14 sm:grid-cols-3 sm:gap-x-10 border-t border-[#C6A15B]/25 pt-7">
+            <div><p className="font-serif text-2xl text-[#F5F1E8]">Free breakdown first</p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Proof before pitch</p></div>
+            <div><p className="font-serif text-2xl text-[#F5F1E8]">Reply in 1 business day</p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">Reviewed personally</p></div>
+            <div><p className="font-serif text-2xl text-[#F5F1E8]">No invented results</p><p className="mt-1 text-[10px] uppercase tracking-[0.26em] text-[#D8BC83]">No ranking guarantees</p></div>
           </div>
         </div>
 
