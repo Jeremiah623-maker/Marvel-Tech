@@ -240,6 +240,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
     '/services/seo-organic-growth',
     '/services/ai-video-ads-reels',
     '/services/website-speed-optimization',
+    '/services/marvel-response-system',
     '/pricing',
     '/joseph-marvel',
     '/seo-for-construction-companies',

@@ -93,6 +93,11 @@
       "source": "/ai-video",
       "destination": "/services/ai-video-ads-reels",
       "permanent": true
+    },
+    {
+      "source": "/response-system",
+      "destination": "/services/marvel-response-system",
+      "permanent": true
     }
   ]
 }

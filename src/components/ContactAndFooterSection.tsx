@@ -14,6 +14,7 @@ const SERVICE_OPTIONS = [
   'SEO & Organic Growth',
   'AI Video Ads & Social Media Reels',
   'Website Speed Optimization',
+  'Marvel Response System',
   'Multi-Service Digital Partnership',
 ];
 
@@ -510,6 +511,18 @@ export function LuxuryFooter({ onNavigate }: FooterProps) {
                   className="hover:text-[#F5F1E8] transition-colors"
                 >
                   Website Speed Optimization
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/marvel-response-system"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/services/marvel-response-system');
+                  }}
+                  className="hover:text-[#F5F1E8] transition-colors"
+                >
+                  Marvel Response System
                 </a>
               </li>
               {[

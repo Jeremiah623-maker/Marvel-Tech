@@ -5,6 +5,7 @@ export type RoutePath =
   | '/services/seo-organic-growth'
   | '/services/ai-video-ads-reels'
   | '/services/website-speed-optimization'
+  | '/services/marvel-response-system'
   | '/pricing'
   | '/joseph-marvel'
   | '/seo-for-construction-companies'
@@ -55,6 +56,11 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Website Speed Optimization | MARVEL TECH',
     description:
       'Core Web Vitals performance tuning, asset optimization, and layout stabilization for fast, responsive WordPress and Shopify experiences.',
+  },
+  '/services/marvel-response-system': {
+    title: 'Marvel Response System — Never Miss Another Job | MARVEL TECH',
+    description:
+      'Done-for-you enquiry response for local businesses: missed calls, WhatsApp, Instagram and website forms answered fast in English or Spanish, qualified, booked, followed up and turned into Google reviews. Setup from £950 plus £350/month care, scoped after a free breakdown.',
   },
   '/pricing': {
     title: 'Pricing & Packages | MARVEL TECH',
@@ -178,6 +184,16 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Refined AI-assisted product films and short-form social reels crafted to capture attention and elevate brand storytelling.',
     image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1600&auto=format&fit=crop',
     imageAlt: 'Video editing timeline on a professional editing screen',
+  },
+  {
+    number: '05',
+    slug: '/services/marvel-response-system',
+    title: 'Marvel Response System',
+    inquiryValue: 'Marvel Response System',
+    summary:
+      'Never miss another job. Missed calls, WhatsApp, Instagram and website enquiries answered fast — in English or Spanish — qualified, booked, followed up and turned into reviews, while you stay on the tools.',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Business team responding to customer enquiries on laptops and phones',
   },
 ];
 
@@ -371,6 +387,44 @@ export const SERVICE_PAGES: Record<string, ServiceDetailPageData> = {
     ],
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1920&auto=format&fit=crop',
     imageAlt: 'Modern city skyscrapers photographed from below',
+  },
+  '/services/marvel-response-system': {
+    slug: '/services/marvel-response-system',
+    kicker: '05 — MARVEL RESPONSE SYSTEM',
+    title: 'Marvel Response System',
+    subtitle: 'Never Miss Another Job.',
+    overview:
+      'First-Look finds the leak. Your website and Google presence bring people to you. The Marvel Response System catches them. When a customer calls and nobody can answer, messages on WhatsApp or Instagram after hours, or sends a website form while you are on site, the system replies within about a minute, asks the right questions in English or Spanish, books the call or appointment, reminds them, follows up your quote, asks for the Google review after the job, and quietly reactivates old customers and leads who went silent. It is AI-powered underneath, but built, trained and looked after for you — on your services, your prices, your areas and your rules. Setup from £950 plus £350/month care and optimisation, with final scope confirmed in writing after your free breakdown.',
+    idealFor: [
+      'Construction, remodeling and home-service owners who miss calls while on site',
+      'Plumbers, roofers, electricians and other trades where the fastest reply wins the job',
+      'Clinics and local businesses whose enquiries arrive after hours or between appointments',
+      'Bilingual businesses serving English- and Spanish-speaking customers',
+      'Owners with old quotes, past customers and quiet leads sitting unused',
+    ],
+    included: [
+      'Missed-Call Instant Text-Back',
+      'WhatsApp & Instagram Enquiry Response',
+      'Website Form Instant Follow-Up',
+      'English & Spanish Customer Replies',
+      'Enquiry Qualification (Service, Area, Urgency)',
+      'Call & Appointment Booking',
+      'Appointment Reminders',
+      'Quote Follow-Up Sequence',
+      'Google Review Requests After the Job',
+      'Old Customer & Lead Reactivation',
+      'Trained on Your Services, Prices & Areas',
+      'Monthly Care, Checks & Optimisation',
+    ],
+    workflowSteps: [
+      { title: 'Connect', detail: 'We connect your phone, WhatsApp, Instagram, website forms and calendar into one response flow.' },
+      { title: 'Train', detail: 'The system learns your services, service areas, prices guidance and the questions you always ask.' },
+      { title: 'Launch', detail: 'We test real enquiry scenarios with you before it answers a single customer.' },
+      { title: 'Optimise', detail: 'Monthly care: review conversations, tighten replies and follow-ups, and report what it caught.' },
+    ],
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop',
+    imageAlt: 'Business team responding to customer enquiries on laptops and phones',
+    note: 'Honest scope: response speed and channels depend on your phone, messaging and calendar setup, confirmed during the free breakdown before you commit. The system is designed to reply within about a minute; we do not guarantee jobs, bookings or revenue — we build the system that stops enquiries going unanswered.',
   },
 };
 

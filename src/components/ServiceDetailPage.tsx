@@ -1,7 +1,7 @@
 import { ArrowLeft, Info } from 'lucide-react';
 import { ResilientImage } from './ResilientImage';
 import { SERVICE_PAGES, type RoutePath } from '../data/marvelTechData';
-import { FaqSection, SEO_FAQS } from './FaqSection';
+import { FaqSection, SEO_FAQS, RESPONSE_FAQS } from './FaqSection';
 
 interface ServiceDetailPageProps {
   path: RoutePath;
@@ -34,6 +34,11 @@ const SERVICE_SWITCHER: { slug: RoutePath; label: string; inquiryName: string }[
     slug: '/services/website-speed-optimization',
     label: 'Website Speed Optimization',
     inquiryName: 'Website Speed Optimization',
+  },
+  {
+    slug: '/services/marvel-response-system',
+    label: 'Marvel Response System',
+    inquiryName: 'Marvel Response System',
   },
 ];
 
@@ -217,6 +222,9 @@ export function ServiceDetailPage({
       )}
       {path === '/services/seo-organic-growth' && (
         <FaqSection items={SEO_FAQS} heading="SEO Questions, Answered Honestly." onNavigate={onNavigate} showBreakdownCta />
+      )}
+      {path === '/services/marvel-response-system' && (
+        <FaqSection items={RESPONSE_FAQS} heading="Response System Questions, Answered Honestly." onNavigate={onNavigate} showBreakdownCta />
       )}
     </main>
   );

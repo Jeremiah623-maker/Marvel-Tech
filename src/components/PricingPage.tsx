@@ -168,6 +168,56 @@ const PACKAGE_GROUPS: PackageGroup[] = [
       },
     ],
   },
+  {
+    kicker: 'Marvel Response System',
+    title: 'Never miss another job',
+    intro:
+      'Missed calls, WhatsApp, Instagram and website enquiries answered fast in English or Spanish, qualified, booked, followed up and turned into Google reviews — built and looked after for you, while you stay on the tools.',
+    tiers: [
+      {
+        name: 'Free Breakdown',
+        price: '£0',
+        unit: 'to start',
+        summary: 'See exactly where enquiries are leaking before you spend anything.',
+        features: [
+          'Review of your calls, messages and form follow-up',
+          'The specific leaks costing you jobs, in writing',
+          'Exact setup scope and quote confirmed',
+          'Yours to keep, no obligation',
+        ],
+        inquiryService: 'Marvel Response System',
+      },
+      {
+        name: 'System Setup',
+        price: '£950',
+        unit: 'from, one-time',
+        summary: 'Your response system connected, trained and tested.',
+        features: [
+          'Missed-call text-back, WhatsApp, Instagram and form response',
+          'Trained on your services, prices guidance and areas',
+          'English and Spanish customer replies',
+          'Booking, reminders and quote follow-up built in',
+          'Tested with you before launch',
+        ],
+        inquiryService: 'Marvel Response System',
+      },
+      {
+        name: 'Care & Optimisation',
+        price: '£350',
+        unit: 'per month',
+        summary: 'Looked after monthly so it keeps catching work.',
+        features: [
+          'Monthly checks of conversations and follow-ups',
+          'Reply and sequence optimisation',
+          'Google review requests after finished jobs',
+          'Old customer and lead reactivation campaigns',
+          'Clear monthly summary of what it caught',
+        ],
+        featured: true,
+        inquiryService: 'Marvel Response System',
+      },
+    ],
+  },
 ];
 
 function TierCard({
@@ -247,7 +297,7 @@ export function PricingPage({ onNavigate, onSelectServiceForInquiry }: PricingPa
         Premium work, honest pricing.
       </h1>
       <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A7A198]">
-        Clear starting prices for websites, SEO and AI video — no invented results, no ranking or
+        Clear starting prices for websites, SEO, AI video and the Marvel Response System — no invented results, no ranking or
         sales guarantees, just serious work scoped properly. Every engagement starts with a free
         written breakdown of where you stand, so you know exactly what you are paying for before
         you commit.

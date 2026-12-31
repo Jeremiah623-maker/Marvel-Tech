@@ -62,6 +62,29 @@ export const SEO_FAQS: FaqItem[] = [
   },
 ];
 
+export const RESPONSE_FAQS: FaqItem[] = [
+  {
+    question: 'Could I not just set up AI replies myself?',
+    answer:
+      'You could try — the hard part is not the AI, it is connecting your phone, WhatsApp, Instagram, forms and calendar, training it on your services, prices and areas so it never gives a wrong answer, and maintaining the follow-ups. Most owners are on site working. We build it, test it with you, and look after it monthly.',
+  },
+  {
+    question: 'Will it sound like a robot to my customers?',
+    answer:
+      'It is trained on how you actually talk to customers, in English or Spanish, and it only handles the first response, qualification and booking. Anything sensitive or unusual is handed to you. You approve the wording before launch.',
+  },
+  {
+    question: 'What does it cost?',
+    answer:
+      'Setup starts from £950, plus £350/month for care, checks and optimisation. Final scope depends on your channels and setup and is confirmed in writing after the free breakdown — before you commit to anything.',
+  },
+  {
+    question: 'Do you guarantee more jobs?',
+    answer:
+      'No — nobody honest can. What the system does is stop enquiries going unanswered: missed calls get a text back, after-hours messages get a reply, quotes get followed up, and finished jobs get review requests. Faster, consistent response is how local businesses stop losing work they already earned.',
+  },
+];
+
 interface FaqSectionProps {
   items: FaqItem[];
   heading?: string;
